@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING, cast
 import lumen.schema  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib as mpl
 import matplotlib.figure as mfigure
+import numpy as np
 import panel as pn
 import panel_material_ui as pmui
 import pydantic
@@ -338,33 +339,33 @@ class _Sidebar(lumen.schema.JSONSchema):
     @override
     def _integer_type(
         self,
-        schema: Mapping[str, int],
+        schema: Mapping[str, float],
     ) -> tuple[type, dict[str, Any]]:
         kwargs = _kwargs(schema)
-        start = max(
-            schema.get("exclusiveMinimum", _NINF) + 1,
-            schema.get("minimum", _NINF),
-        )
-        end = min(
-            schema.get("exclusiveMaximum", math.inf) - 1,
-            schema.get("maximum", math.inf),
-        )
-        match start > _NINF, end < math.inf:
-            case True, True:
+
+        # Pydantic requires `(exclusive)Minimum`, `(exclusive)Maximum`
+        # and `multipleOf` to be coercible to integers but preserves the
+        # input types
+        # Additionally, Pydantic >=2.14.0 ensures that `multipleOf` is
+        # positive
+        kwargs["step"] = step = int(schema.get("multipleOf", 1))
+        match _integer_start(schema, step), _integer_end(schema, step):
+            case None, None:
+                pass
+            case start, None:
+                kwargs["start"] = start
+            case None, end:
+                kwargs["end"] = end
+            case start, end:
                 if start < end and "helper_text" not in kwargs:
-                    kwargs["fixed_start"] = int(start)
-                    kwargs["fixed_end"] = int(end)
+                    kwargs["fixed_start"] = start
+                    kwargs["fixed_end"] = end
                     return pn.widgets.EditableIntSlider, kwargs
                 if start > end:
                     message = f"Invalid schema: {schema}"
                     raise ValueError(message)
-                kwargs["start"] = kwargs["end"] = int(end)
-            case True, False:
-                kwargs["start"] = int(start)
-            case False, True:
-                kwargs["end"] = int(end)
-            case False, False:
-                pass
+                kwargs["start"] = start
+                kwargs["end"] = end
         kwargs["size"] = "small"
         return pmui.IntInput, kwargs
 
@@ -374,24 +375,29 @@ class _Sidebar(lumen.schema.JSONSchema):
         schema: Mapping[str, float],
     ) -> tuple[type, dict[str, Any]]:
         kwargs = _kwargs(schema)
-        start = schema.get("exclusiveMinimum", _NINF)
-        if start > _NINF:
-            start = math.nextafter(start, math.inf)
-        start = max(start, schema.get("minimum", _NINF))
-        end = schema.get("exclusiveMaximum", math.inf)
-        if end < math.inf:
-            end = math.nextafter(end, _NINF)
-        end = min(end, schema.get("maximum", math.inf))
-        match start > _NINF, end < math.inf:
+        if step := schema.get("multipleOf"):
+            kwargs["step"] = step
+        start: np.float64 = np.maximum(
+            math.nextafter(schema.get("exclusiveMinimum", _NINF), math.inf),
+            schema.get("minimum", _NINF),
+        )
+        end: np.float64 = np.minimum(
+            math.nextafter(schema.get("exclusiveMaximum", math.inf), _NINF),
+            schema.get("maximum", math.inf),
+        )
+        # Pydantic doesn't check for NaN so let's handle it now
+        if not (start <= end):
+            message = f"Invalid schema: {schema}"
+            raise ValueError(message)
+        info = np.finfo(np.float64)
+        match bool(start > info.min), bool(end < info.max):
             case True, True:
                 if start < end and "helper_text" not in kwargs:
                     kwargs["fixed_start"] = start
                     kwargs["fixed_end"] = end
                     return pn.widgets.EditableFloatSlider, kwargs
-                if start > end:
-                    message = f"Invalid schema: {schema}"
-                    raise ValueError(message)
-                kwargs["start"] = kwargs["end"] = end
+                kwargs["start"] = start
+                kwargs["end"] = end
             case True, False:
                 kwargs["start"] = start
             case False, True:
@@ -456,6 +462,38 @@ class _Sidebar(lumen.schema.JSONSchema):
 
 def _helper_text(schema: Mapping[str, Any]) -> str | None:
     return (desc := schema.get("description")) and inspect.cleandoc(desc)
+
+
+def _integer_end(schema: Mapping[str, float], step: int) -> int | None:
+    exclusive_maximum = schema.get("exclusiveMaximum")
+    if exclusive_maximum is None:
+        # try-except is faster when the key is likely to exist
+        try:
+            end = int(schema["maximum"])
+        except KeyError:
+            return None
+    else:
+        end = int(exclusive_maximum) - 1
+        # get-if is faster when the key is unlikely to exist
+        maximum = schema.get("maximum")
+        if maximum is not None:
+            end = min(end, int(maximum))
+    return end - end % step
+
+
+def _integer_start(schema: Mapping[str, float], step: int) -> int | None:
+    exclusive_minimum = schema.get("exclusiveMinimum")
+    if exclusive_minimum is None:
+        try:
+            start = int(schema["minimum"])
+        except KeyError:
+            return None
+    else:
+        start = int(exclusive_minimum) + 1
+        minimum = schema.get("minimum")
+        if minimum is not None:
+            start = max(start, int(minimum))
+    return -start % step + start
 
 
 def _kwargs(schema: Mapping[str, object]) -> dict[str, object]:
