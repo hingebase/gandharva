@@ -373,6 +373,16 @@ class _Figure(gd.Gandharva):
         assert not plt.get_fignums()
         return fig
 
+    @classmethod
+    @override
+    def panel_matplotlib_params(
+        cls,
+        fig: mfigure.Figure,
+    ) -> gd.typing.MatplotlibParameters:
+        params = super().panel_matplotlib_params(fig)
+        params["width"] = 800
+        return params
+
 
 class _Animation(gd.Gandharva):
     @override
@@ -467,16 +477,6 @@ class _NdOverlay(gd.Gandharva):
     def main(self) -> hv.NdOverlay:
         _check_current_backend(self)
         return _plot_stocks()
-
-    @classmethod
-    @override
-    def panel_matplotlib_params(
-        cls,
-        fig: mfigure.Figure,
-    ) -> gd.typing.MatplotlibParameters:
-        params = super().panel_matplotlib_params(fig)
-        params["width"] = 800
-        return params
 
 
 # This is not a fixture since it's called inside the applications
