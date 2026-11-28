@@ -24,7 +24,7 @@ import threading
 import time
 import types
 from collections.abc import Generator
-from typing import TYPE_CHECKING, NoReturn
+from typing import TYPE_CHECKING, NoReturn, override
 
 import fastapi.testclient
 import logfire
@@ -33,7 +33,6 @@ import pytest
 import uvicorn
 from logfire._internal import forwarding  # ruff: ignore[import-private-name]
 from opentelemetry.proto.trace.v1.trace_pb2 import TracesData
-from typing_extensions import override
 
 import gandharva as gd
 

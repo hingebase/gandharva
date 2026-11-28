@@ -16,10 +16,11 @@ __all__ = ["to_response", "to_response_model"]
 
 import contextlib
 import functools
+import inspect
 import io
 import pathlib
-import sys
 import tempfile
+from typing import Any
 
 import fastapi
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
@@ -29,12 +30,12 @@ import matplotlib.pyplot as plt
 import panel as pn
 import pydantic
 from matplotlib import animation
-from typing_extensions import Any, TypeForm
+from typing_extensions import TypeForm
 
 from gandharva import _utils
-from gandharva._typing import Gandharva, HoloVizTypes
+from gandharva._typing import Gandharva
 
-from . import _common
+_HoloVizTypes = pn.viewable.Viewable | hv.core.Dimensioned
 
 
 @functools.singledispatch
@@ -73,7 +74,7 @@ def _to_responses(
     tp: TypeForm[Any],
     responses: dict[int | str, dict[str, Any]],
 ) -> bool:
-    if _utils.isclass(tp):
+    if inspect.isclass(tp):
         if issubclass(tp, animation.TimedAnimation):
             responses[200] = {"content": {"video/mp4": {}}}
         elif issubclass(tp, mfigure.Figure):
@@ -84,21 +85,9 @@ def _to_responses(
                     responses[200] = {"content": {"image/svg+xml": {}}}
                 case _:
                     raise NotImplementedError
-        elif issubclass(tp, HoloVizTypes):
-            if sys.version_info >= (3, 12):
-                responses[200] = {"content": {"text/html": {}}}
-                return True
-            match mpl.rcParams["savefig.format"]:
-                case "png":
-                    responses[200] = {
-                        "content": {"image/png": {}, "video/mp4": {}},
-                    }
-                case "svg":
-                    responses[200] = {
-                        "content": {"image/svg+xml": {}, "video/mp4": {}},
-                    }
-                case _:
-                    raise NotImplementedError
+        elif issubclass(tp, _HoloVizTypes):
+            responses[200] = {"content": {"text/html": {}}}
+            return True
     return False
 
 
@@ -108,26 +97,18 @@ def _(value: fastapi.Response, app: Gandharva) -> fastapi.Response:
     return value
 
 
-if sys.version_info >= (3, 12):
-    @to_response.register
-    def _(value: pn.viewable.Viewable, app: Gandharva) -> object:
-        del app
-        raise _utils.ReturnThePanelWrappedInThisError(value)
+@to_response.register
+def _(value: pn.viewable.Viewable, app: Gandharva) -> object:
+    del app
+    raise _utils.ReturnThePanelWrappedInThisError(value)
 
-    @to_response.register
-    def _(value: hv.core.Dimensioned, app: Gandharva) -> object:
-        if content := _utils.undisplayable_info(value, html=True):
-            return fastapi.responses.HTMLResponse(content)
-        pane = pn.ui.panel(value, widget_layout=pn.Column)  # pyright: ignore[reportUnknownMemberType]
-        return to_response(pane, app)
-else:
-    @to_response.register
-    def _(value: pn.viewable.Viewable, app: Gandharva) -> object:
-        return to_response(_common.get_plot(value), app)
 
-    @to_response.register
-    def _(value: hv.core.Dimensioned, app: Gandharva) -> object:
-        return to_response(app.to_matplotlib(value), app)
+@to_response.register
+def _(value: hv.core.Dimensioned, app: Gandharva) -> object:
+    if content := _utils.undisplayable_info(value, html=True):
+        return fastapi.responses.HTMLResponse(content)
+    pane = pn.ui.panel(value, widget_layout=pn.ui.Column)  # pyright: ignore[reportUnknownMemberType]
+    return to_response(pane, app)
 
 
 @to_response.register

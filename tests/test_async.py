@@ -16,11 +16,11 @@
 
 import asyncio
 import threading
+from typing import override
 
 import fastapi.testclient
-import panel_material_ui as pmui
+import panel as pn
 import pydantic_settings
-from typing_extensions import override
 
 import gandharva as gd
 
@@ -45,7 +45,7 @@ def test_syncify_gui() -> None:
             event.set()  # Unreachable if main() raises an exception
 
     event = threading.Event()
-    [submit] = App.__panel__().select(pmui.Button)
+    [submit] = App.__panel__().select(pn.ui.Button)
     submit.param.trigger("value")
     assert event.wait(60)
 

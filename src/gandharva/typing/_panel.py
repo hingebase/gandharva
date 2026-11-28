@@ -23,25 +23,26 @@ __all__ = [
 
 import pathlib
 from collections.abc import Callable, Hashable
-from typing import TYPE_CHECKING, Generic, Literal
+from typing import TYPE_CHECKING, Any, Generic, Literal, Never
 
 import jinja2
 import panel as pn
-from typing_extensions import Any, Never, TypedDict, TypeVar
+from typing_extensions import TypedDict, TypeVar
 
 if TYPE_CHECKING:
     from bokeh.models.ui.tooltips import Tooltip
     from markdown.extensions import Extension
     from markdown_it import MarkdownIt
     from panel.config import _base_config  # pyright: ignore[reportPrivateUsage]
+    from panel.widgets import WidgetBase
     from panel_material_ui.template.base import Meta
 
-_DataFrameAlign = Literal["start", "end", "center"] | None
-_Formatter = Callable[[object], str]
-_LayoutableAlign = Literal["auto", "start", "center", "end"]
-_Policy = Literal["auto", "fixed", "fit", "min", "max"]
+type _DataFrameAlign = Literal["start", "end", "center"] | None
+type _Formatter = Callable[[object], str]
+type _LayoutableAlign = Literal["auto", "start", "center", "end"]
+type _Policy = Literal["auto", "fixed", "fit", "min", "max"]
 _T = TypeVar("_T", default=Never)
-_Widget = str | pn.widgets.WidgetBase | Callable[..., pn.widgets.WidgetBase]
+type _Widget = str | WidgetBase | Callable[..., WidgetBase]
 
 
 class _Layoutable(TypedDict, extra_items=Any, total=False):

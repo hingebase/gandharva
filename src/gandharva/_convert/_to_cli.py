@@ -22,7 +22,7 @@ import shutil
 import subprocess  # ruff: ignore[suspicious-subprocess-import]
 import sys
 import tempfile
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib.figure as mfigure
@@ -33,7 +33,6 @@ import rich
 import textual_image.renderable
 from matplotlib import animation
 from rich.table import Table
-from typing_extensions import override
 
 from gandharva import testing
 from gandharva._typing import Gandharva
@@ -60,8 +59,7 @@ def _to_cli(value: object, app: Gandharva) -> None:
     rich.print(elem)
 
 
-@_to_cli.register(rich.console.ConsoleRenderable)
-@_to_cli.register(rich.console.RichCast)
+@_to_cli.register
 def _(
     value: rich.console.ConsoleRenderable | rich.console.RichCast,
     app: Gandharva,

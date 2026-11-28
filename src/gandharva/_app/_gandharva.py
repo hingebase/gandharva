@@ -25,7 +25,7 @@ import logging
 import pathlib
 import sys
 from collections.abc import Callable, Coroutine, Generator
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING, Any, Literal, cast, override
 
 import anyio.from_thread
 import fastapi
@@ -36,31 +36,20 @@ import pandera.xarray as pa
 import panel as pn
 import xarray as xr
 from matplotlib import animation
-from typing_extensions import Any, ParamSpec, TypeVar, disjoint_base, override
+from typing_extensions import disjoint_base
 from upath import UPath
 
 import gandharva as gd
-from gandharva import _convert, _utils, testing
-from gandharva._typing import HoloVizTypes
+from gandharva import _utils, testing
 
 from . import _base, _fastapi, _panel
 
-if sys.version_info >= (3, 11):
-    from datetime import UTC
-else:
-    UTC = dt.timezone.utc
-
 if TYPE_CHECKING:
     from _typeshed import StrPath
-    from fastapi import Request
     from metpy import MetPyDatasetAccessor  # pyright: ignore[reportMissingTypeStubs]
     from tornado.httputil import HTTPServerRequest
 
-_GandharvaT = TypeVar("_GandharvaT", bound=type["Gandharva"])
-_P = ParamSpec("_P")
-_PlotTypesAPI = mfigure.Figure | animation.TimedAnimation | HoloVizTypes
-_PlotTypesGUI = mfigure.Figure | animation.TimedAnimation | pn.pane.Matplotlib
-_T = TypeVar("_T")
+_PlotTypes = mfigure.Figure | animation.TimedAnimation | pn.pane.Matplotlib
 
 
 @disjoint_base
@@ -72,7 +61,7 @@ class Gandharva(_fastapi.App, _panel.App):
         return super().__format__(format_spec)
 
     @classmethod
-    def register(cls, child: _GandharvaT) -> _GandharvaT:
+    def register[T: type[Gandharva]](cls, child: T) -> T:
         if inspect.isabstract(cls) or inspect.isabstract(child):
             message = (
                 "Can't register sub-application if either the parent or the "
@@ -126,24 +115,24 @@ class Gandharva(_fastapi.App, _panel.App):
         finally:
             lock.release(owner)
 
-    def syncify(
+    def syncify[T, **P](
         self,
-        func: Callable[_P, Coroutine[Any, Any, _T]],
-    ) -> Callable[_P, _T]:
+        func: Callable[P, Coroutine[Any, Any, T]],
+    ) -> Callable[P, T]:
         match self.run_mode:
             case "api":
                 @functools.wraps(func)
-                def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> _T:
+                def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
                     wrapped = functools.partial(func, *args, **kwargs)
                     return anyio.from_thread.run(wrapped)
             case "cli":
                 @functools.wraps(func)
-                def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> _T:
+                def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
                     coro = func(*args, **kwargs)
                     return asyncio.run(coro)
             case "gui":
                 @functools.wraps(func)
-                def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> _T:
+                def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
                     coro = func(*args, **kwargs)
                     fut = asyncio.run_coroutine_threadsafe(coro, loop)
                     return fut.result()
@@ -202,13 +191,12 @@ class Gandharva(_fastapi.App, _panel.App):
         else:
             storage_options = None
         destination = str(destination)
-        with _convert.enable_zarr_v3():
-            source.to_zarr(  # pyright: ignore[reportUnknownMemberType]
-                destination,
-                consolidated=False,
-                storage_options=storage_options,
-                zarr_format=3,
-            )
+        source.to_zarr(  # pyright: ignore[reportUnknownMemberType]
+            destination,
+            consolidated=False,
+            storage_options=storage_options,
+            zarr_format=3,
+        )
         return destination
 
     @override
@@ -275,7 +263,7 @@ class Gandharva(_fastapi.App, _panel.App):
         return "\n".join(lines) if lines else None
 
     def dataset_history_line(self) -> str | None:
-        mtime = dt.datetime.now(UTC).isoformat(timespec="seconds")
+        mtime = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
         user = getpass.getuser()
         prog = self.app_distribution_metadata().get("Name", "gandharva")
         match self.run_mode:
@@ -327,35 +315,16 @@ class Gandharva(_fastapi.App, _panel.App):
         See https://docs.unidata.ucar.edu/nug/2.0-draft/nug_conventions.html#title
         """
 
-    if sys.version_info >= (3, 12):
-        @override
-        @contextlib.contextmanager
-        def auto_plotting_backend(self) -> Generator[None]:
-            if self.run_mode != "cli":
-                ann = _utils.unwrap_annotation(self.main_return_annotation())
-                if _utils.isclass(ann) and issubclass(ann, _PlotTypesGUI):
-                    with self.switch_plotting_backend("matplotlib"):
-                        yield
-                        return
-            yield
-    else:
-        @override
-        @contextlib.contextmanager
-        def auto_plotting_backend(self) -> Generator[None]:
-            match self.run_mode:
-                case "api":
-                    plot_types = _PlotTypesAPI
-                case "cli":
-                    yield
-                    return
-                case "gui":
-                    plot_types = _PlotTypesGUI
+    @override
+    @contextlib.contextmanager
+    def auto_plotting_backend(self) -> Generator[None]:
+        if self.run_mode != "cli":
             ann = _utils.unwrap_annotation(self.main_return_annotation())
-            if _utils.isclass(ann) and issubclass(ann, plot_types):
+            if inspect.isclass(ann) and issubclass(ann, _PlotTypes):
                 with self.switch_plotting_backend("matplotlib"):
                     yield
                     return
-            yield
+        yield
 
     def _dataset_postprocessing(
         self,
@@ -379,7 +348,7 @@ class Gandharva(_fastapi.App, _panel.App):
         return cls in children or any(map(cls._registered, children))
 
 
-def _fastapi_remote_host(request: "Request") -> str | None:
+def _fastapi_remote_host(request: fastapi.Request) -> str | None:
     match request.scope:
         case {"client": [host, _]} if not _is_loopback(host):
             return host

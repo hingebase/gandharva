@@ -15,12 +15,12 @@
 """Test creating Gandharva subclasses."""
 
 import dataclasses
+from typing import override
 
 import attrs
 import pydantic
 import pydantic_settings
 import pytest
-from typing_extensions import override
 
 import gandharva as gd
 

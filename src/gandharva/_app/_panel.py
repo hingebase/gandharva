@@ -19,24 +19,22 @@ import contextlib
 import inspect
 import logging
 import math
-import sys
 import weakref
 from collections.abc import Callable, Iterable, Mapping
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast, final, override
 
 import lumen.schema  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib as mpl
 import matplotlib.figure as mfigure
 import numpy as np
 import panel as pn
-import panel_material_ui as pmui
 import pydantic
 from bokeh.server.contexts import BokehSessionContext
 from distributed.scheduler import RLock  # pyright: ignore[reportPrivateImportUsage]
 from hypothesis_jsonschema import _resolve  # ruff: ignore[import-private-name]
 from matplotlib.collections import _MeshData  # pyright: ignore[reportPrivateUsage]  # ruff: ignore[import-private-name]
 from matplotlib.image import _ImageBase  # pyright: ignore[reportPrivateUsage]  # ruff: ignore[import-private-name]
-from typing_extensions import Any, TypeVar, Unpack, final, override
+from typing_extensions import TypeVar
 
 import gandharva as gd
 from gandharva import _convert, _utils, testing
@@ -50,11 +48,11 @@ if TYPE_CHECKING:
     from panel.viewable import Viewable
     from tornado.httputil import HTTPServerRequest
 
-_PREFER_PNG = (_ImageBase, _MeshData)
+_PreferPNG = _ImageBase | _MeshData
 _NINF = -math.inf
-_Panels = dict[
+type _Panels = dict[
     str,
-    "Viewable | pn.viewable.Viewer | Callable[[], TViewable] | StrPath",
+    Viewable | pn.viewable.Viewer | Callable[[], TViewable] | StrPath,
     # i.e. TViewableFuncOrPath but not BaseTemplate
     # See https://github.com/holoviz/panel/issues/2476
 ]
@@ -63,7 +61,7 @@ _T = TypeVar(
     bound=type[pn.widgets.WidgetBase],
     default=type[pn.widgets.WidgetBase],
 )
-_Widgets = Iterable[tuple[str, pn.widgets.WidgetBase]]
+type _Widgets = Iterable[tuple[str, pn.widgets.WidgetBase]]
 _WidgetType = tuple[_T, dict[str, object]]
 
 
@@ -115,14 +113,14 @@ class App(_pydantic.App):
         }
 
     @classmethod
-    def __panel__(cls) -> pmui.Page:
+    def __panel__(cls) -> pn.ui.Page:
         async def main(clicked: bool) -> "Viewable":  # ruff: ignore[boolean-type-hint-positional-argument]
             mpl.use("agg")  # This takes ~1 μs if the backend is already "agg"
             loop = asyncio.get_running_loop()
             if loop not in _locks:
                 _locks[loop] = RLock()
             result, stack = await asyncio.to_thread(
-                cls._panel_update, submit, page, loop, args, clicked=clicked)
+                cls._panel_update, submit, loop, args, clicked=clicked)
             if task := asyncio.current_task(loop):
                 task.add_done_callback(
                     lambda task: task.get_loop().call_later(1, stack.close))
@@ -136,9 +134,9 @@ class App(_pydantic.App):
             # https://github.com/pydantic/pydantic/issues/12023
             _resolve.resolve_all_refs(model.model_json_schema())["properties"],  # pyright: ignore[reportArgumentType, reportUnknownMemberType]
         )
-        submit = pmui.Button(**dict(cls.panel_button_params(), on_click=None))
+        submit = pn.ui.Button(**dict(cls.panel_button_params(), on_click=None))
         sidebar.append(
-            pmui.Row(
+            pn.ui.Row(
                 pn.Spacer(sizing_mode="stretch_width"),
                 submit,
                 pn.Spacer(sizing_mode="stretch_width"),
@@ -154,15 +152,7 @@ class App(_pydantic.App):
             main=[pn.bind(main, submit)],
             sidebar=sidebar,
         )
-        # <locals>.main() can be invoked during page initialization
-        page = None
-
-        # https://github.com/holoviz/panel/pull/8946
-        if sys.version_info >= (3, 12):
-            return pmui.Page(**kwargs)
-
-        page = pmui.Page(**kwargs)
-        return page
+        return pn.ui.Page(**kwargs)
 
     @classmethod
     @final
@@ -191,7 +181,7 @@ class App(_pydantic.App):
         loop: asyncio.AbstractEventLoop,
         model: type[pydantic.BaseModel],
         widgets: _Widgets,
-        *args: Unpack[tuple[pn.rx, pn.rx]],
+        *args: *tuple[pn.rx, pn.rx],
         clicked: bool = False,
     ) -> "Viewable":
         if not clicked:
@@ -238,8 +228,7 @@ class App(_pydantic.App):
     @classmethod
     def _panel_update(
         cls,
-        submit: pmui.Button,
-        page: pmui.Page | None,
+        submit: pn.ui.Button,
         loop: asyncio.AbstractEventLoop,
         args: tuple[type[pydantic.BaseModel], _Widgets, pn.rx, pn.rx],
         *,
@@ -247,8 +236,6 @@ class App(_pydantic.App):
     ) -> tuple["Viewable", contextlib.ExitStack]:
         with contextlib.ExitStack() as stack:
             stack.enter_context(submit.param.update(disabled=True))
-            if page:
-                stack.enter_context(page.param.update(busy=True))
             if notification_area := pn.state.notifications:
                 notification_area.clear()
             try:
@@ -311,30 +298,31 @@ class _Sidebar(lumen.schema.JSONSchema):
     def _array_type(self, schema: Mapping[str, Any]) -> _WidgetType:
         match schema:
             case {"items": {"enum": [*options]}}:
-                kwargs: dict[str, object] = {"options": options}
-                if "visual_size" in pmui.MultiSelect.param:
-                    kwargs["visual_size"] = "small"
+                kwargs: dict[str, object] = {
+                    "options": options,
+                    "visual_size": "small",
+                }
                 if helper_text := _helper_text(schema):
-                    # The implementation of `pmui.(Multi)Select` is
+                    # The implementation of `pn.ui.(Multi)Select` is
                     # different from other widgets, and `sx` doesn't
                     # apply to the helper text
                     # Truncating the description to the summary line
                     kwargs["helper_text"] = _base.summary(helper_text)
-                return pmui.MultiSelect, kwargs
+                return pn.ui.MultiSelect, kwargs
             case _:
                 return pn.widgets.JSONEditor, {"menu": False, "schema": schema}
 
     @override
     def _boolean_type(self, schema: Mapping[str, object]) -> _WidgetType[type]:
         # https://github.com/panel-extensions/panel-material-ui/issues/392
-        return pmui.Checkbox, {"size": "small"}
+        return pn.ui.Checkbox, {"size": "small"}
 
     @override
     def _enum(self, schema: Mapping[str, object]) -> _WidgetType[type]:
-        kwargs = {"options": schema["enum"], "size": "small"}
+        kwargs = {"options": schema["enum"], "visual_size": "small"}
         if helper_text := _helper_text(schema):
             kwargs["helper_text"] = _base.summary(helper_text)
-        return pmui.Select, kwargs
+        return pn.ui.Select, kwargs
 
     @override
     def _integer_type(
@@ -342,6 +330,7 @@ class _Sidebar(lumen.schema.JSONSchema):
         schema: Mapping[str, float],
     ) -> tuple[type, dict[str, Any]]:
         kwargs = _kwargs(schema)
+        kwargs["size"] = "small"
 
         # Pydantic requires `(exclusive)Minimum`, `(exclusive)Maximum`
         # and `multipleOf` to be coercible to integers but preserves the
@@ -360,14 +349,13 @@ class _Sidebar(lumen.schema.JSONSchema):
                 if start < end and "helper_text" not in kwargs:
                     kwargs["fixed_start"] = start
                     kwargs["fixed_end"] = end
-                    return pn.widgets.EditableIntSlider, kwargs
+                    return pn.ui.EditableIntSlider, kwargs
                 if start > end:
                     message = f"Invalid schema: {schema}"
                     raise ValueError(message)
                 kwargs["start"] = start
                 kwargs["end"] = end
-        kwargs["size"] = "small"
-        return pmui.IntInput, kwargs
+        return pn.ui.IntInput, kwargs
 
     @override
     def _number_type(
@@ -375,6 +363,7 @@ class _Sidebar(lumen.schema.JSONSchema):
         schema: Mapping[str, float],
     ) -> tuple[type, dict[str, Any]]:
         kwargs = _kwargs(schema)
+        kwargs["size"] = "small"
         if step := schema.get("multipleOf"):
             kwargs["step"] = step
         start: np.float64 = np.maximum(
@@ -393,9 +382,9 @@ class _Sidebar(lumen.schema.JSONSchema):
         match bool(start > info.min), bool(end < info.max):
             case True, True:
                 if start < end and "helper_text" not in kwargs:
-                    kwargs["fixed_start"] = start
-                    kwargs["fixed_end"] = end
-                    return pn.widgets.EditableFloatSlider, kwargs
+                    kwargs["fixed_start"] = kwargs["start"] = start
+                    kwargs["fixed_end"] = kwargs["end"] = end
+                    return pn.ui.EditableFloatSlider, kwargs
                 kwargs["start"] = start
                 kwargs["end"] = end
             case True, False:
@@ -404,8 +393,7 @@ class _Sidebar(lumen.schema.JSONSchema):
                 kwargs["end"] = end
             case False, False:
                 pass
-        kwargs["size"] = "small"
-        return pmui.FloatInput, kwargs
+        return pn.ui.FloatInput, kwargs
 
     def _object_type(
         self,
@@ -416,21 +404,20 @@ class _Sidebar(lumen.schema.JSONSchema):
 
     @override
     def _string_type(self, schema: Mapping[str, object]) -> _WidgetType[type]:
+        kwargs = _kwargs(schema)
+        kwargs["size"] = "small"
         match schema:
             case {"format": "date-time"}:
-                return _pmui_pr_727(pmui.DatetimePicker, schema)
+                return pn.ui.DatetimePicker, kwargs
             case {"format": "date"}:
-                return _pmui_pr_727(pmui.DatePicker, schema)
+                return pn.ui.DatePicker, kwargs
             case {"format": "time"}:
-                widget_type, kwargs = _pmui_pr_727(pmui.TimePicker, schema)
                 kwargs["clock"] = "24h"
-                return widget_type, kwargs
+                return pn.ui.TimePicker, kwargs
             case _:
-                kwargs = _kwargs(schema)
-                kwargs["size"] = "small"
                 if max_length := schema.get("maxLength"):
                     kwargs["max_length"] = max_length
-                return pmui.TextInput, kwargs
+                return pn.ui.TextInput, kwargs
 
     @override
     def _widget_type(
@@ -504,20 +491,7 @@ def _kwargs(schema: Mapping[str, object]) -> dict[str, object]:
 
 
 def _match(x: "Artist") -> bool:
-    return isinstance(x, _PREFER_PNG)
-
-
-def _pmui_pr_727(
-    widget_type: _T,
-    schema: Mapping[str, object],
-) -> _WidgetType[_T]:
-    if "size" not in widget_type.param:
-        return widget_type, _kwargs(schema)
-    # pmui #727 introduced `size` but broke `sizing_mode` and `sx`
-    kwargs: dict[str, object] = {"size": "small"}
-    if helper_text := _helper_text(schema):
-        kwargs["helper_text"] = _base.summary(helper_text)
-    return widget_type, kwargs
+    return isinstance(x, _PreferPNG)
 
 
 def _setup_notifications() -> _NotificationHandler | None:

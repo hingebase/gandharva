@@ -21,6 +21,7 @@ import itertools
 import pathlib
 import tempfile
 import traceback
+from typing import override
 
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib.figure as mfigure
@@ -30,7 +31,6 @@ import panel as pn
 import pydantic_core
 from matplotlib import animation
 from panel.pane import HTML, DataFrame
-from typing_extensions import override
 
 from gandharva import _utils
 from gandharva._typing import Gandharva
@@ -97,9 +97,9 @@ def _(
     if object_ := _utils.undisplayable_info(value, html=True):
         kwargs = dict(app.panel_html_params(), object=object_)
         return HTML(**kwargs)
-    pane = getattr(pn, "ui", pn.pane).HoloViews(
+    pane = pn.ui.HoloViews(
         value,
-        widget_layout=pn.Column,
+        widget_layout=pn.ui.Column,
         widget_location="top",
     )
     if column := pane.widget_box:

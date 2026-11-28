@@ -23,12 +23,11 @@ __all__ = ["run"]
 import importlib
 import logging
 import sys
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal, override
 
 import panel as pn
 import pydantic
 import pydantic_settings
-from typing_extensions import Any, override
 
 import gandharva as gd
 

@@ -13,7 +13,6 @@
 # permissions and limitations under the License.
 
 __all__ = [
-    "enable_zarr_v3",
     "from_pydantic_field",
     "gui_error_handler",
     "reset_contextbar",
@@ -24,7 +23,7 @@ __all__ = [
     "to_response_model",
 ]
 
-from ._from_pydantic import enable_zarr_v3, from_pydantic_field
+from ._from_pydantic import from_pydantic_field
 from ._to_cli import to_cli
 from ._to_fastapi import to_response, to_response_model
 from ._to_panel import gui_error_handler, reset_contextbar, to_panel

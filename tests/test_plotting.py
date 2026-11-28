@@ -21,12 +21,11 @@ import math
 import mimetypes
 import os
 import subprocess  # ruff: ignore[suspicious-subprocess-import]
-import sys
 import threading
 import types
 import warnings
 from collections.abc import Callable, Generator, Iterator
-from typing import IO, TYPE_CHECKING, Annotated, Generic, cast
+from typing import IO, TYPE_CHECKING, Annotated, Any, cast, override
 
 import annotated_types as at
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
@@ -43,7 +42,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import panel as pn
-import panel_material_ui as pmui
 import PIL.Image
 import pydantic_settings
 import pytest
@@ -53,15 +51,12 @@ from fastapi.testclient import TestClient
 from holoviews.plotting import bokeh, mpl  # pyright: ignore[reportMissingTypeStubs]
 from matplotlib.backend_bases import FigureCanvasBase
 from matplotlib.colorbar import Colorbar
-from typing_extensions import Any, ParamSpec, override
 
 import gandharva as gd
 from gandharva import testing
 
 if TYPE_CHECKING:
     import numpy.typing as npt
-
-_P = ParamSpec("_P")
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -109,10 +104,6 @@ class _CheckFresh(
 _check_fresh = _CheckFresh()
 
 
-@pytest.mark.skipif(
-    sys.version_info < (3, 12),
-    reason="This feature requires Python 3.12 or later",
-)
 @_check_fresh
 def test_embeddable_html_api(subtests: pytest.Subtests) -> None:
     """HoloViz objects should be converted to HTML in API mode."""
@@ -200,20 +191,6 @@ def test_embeddable_html_api(subtests: pytest.Subtests) -> None:
             assert b"cdn.holoviz.org" in body
 
 
-@pytest.mark.skipif(
-    sys.version_info >= (3, 12),
-    reason="This only applies to Python 3.10 and 3.11",
-)
-@_check_fresh
-def test_dynamic_map_fallback_api() -> None:
-    """DynamicMaps are forbidden in API mode."""
-    with (
-        TestClient(_DynamicMap()) as client,
-        pytest.raises(httpx2.HTTPStatusError),
-    ):
-        client.get("/").raise_for_status()
-
-
 @_check_fresh
 def test_dynamic_map_cli() -> None:
     """DynamicMaps are forbidden in CLI mode."""
@@ -244,31 +221,6 @@ def test_image_api(savefig_format: str) -> None:
     with TestClient(app) as client:
         response = client.get("/")
     _check_image_integrity_api(response, savefig_format)
-
-
-@pytest.mark.skipif(
-    sys.version_info >= (3, 12),
-    reason="This only applies to Python 3.10 and 3.11",
-)
-@_check_fresh
-def test_image_fallback_api(savefig_format: str) -> None:
-    """Non-HoloMap objects should be converted to images in API mode."""
-    app = _Main()
-    content_types: dict[str, object] = {savefig_format: {}, "video/mp4": {}}
-    paths = app.openapi()["paths"]
-    responses = paths["/matplotlib/"]["get"]["responses"]
-    assert responses["200"]["content"] == content_types
-    responses = paths["/nd-overlay/"]["get"]["responses"]
-    assert responses["200"]["content"] == content_types
-    responses = paths["/holo-views/"]["post"]["responses"]
-    assert responses["200"]["content"] == content_types
-    with TestClient(app) as client:
-        response = client.get("/matplotlib/")
-        _check_image_integrity_api(response, savefig_format)
-        response = client.get("/nd-overlay/")
-        _check_image_integrity_api(response, savefig_format)
-        response = client.post("/holo-views/", json={"quarter": 4})
-        _check_image_integrity_api(response, savefig_format)
 
 
 @_check_fresh
@@ -340,26 +292,6 @@ def test_video_api() -> None:
 
 
 @pytest.mark.skipif(
-    sys.version_info >= (3, 12),
-    reason="This only applies to Python 3.10 and 3.11",
-)
-@pytest.mark.skipif(
-    os.getenv("PIXI_PROJECT_NAME") != "gandharva",
-    reason="This test is not portable",
-)
-@_check_fresh
-def test_video_fallback_api(savefig_format: str) -> None:
-    """HoloMaps should be converted to videos in API mode."""
-    app = _HoloMap()
-    content_types: dict[str, object] = {savefig_format: {}, "video/mp4": {}}
-    responses = app.openapi()["paths"]["/"]["get"]["responses"]
-    assert responses["200"]["content"] == content_types
-    with TestClient(app) as client:
-        response = client.get("/")
-    _check_video_integrity(response)
-
-
-@pytest.mark.skipif(
     "CI" in os.environ or os.getenv("PIXI_PROJECT_NAME") != "gandharva",
     reason="This test is not portable",
 )
@@ -384,12 +316,12 @@ def test_video_gui() -> None:
     _check_gui_content(App, event, pn.pane.Video)
 
 
-class _EnsureCalled(Generic[_P]):
-    def __init__(self, wrapped: Callable[_P, None]) -> None:
+class _EnsureCalled[**P]:
+    def __init__(self, wrapped: Callable[P, None]) -> None:
         self._fail = True
         self.__wrapped__ = wrapped
 
-    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> None:
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> None:
         self._fail = False
         self.__wrapped__(*args, **kwargs)
 
@@ -402,12 +334,12 @@ class _EnsureCalled(Generic[_P]):
             )
 
 
-class _EnsureNotCalled(Generic[_P]):
-    def __init__(self, wrapped: Callable[_P, None]) -> None:
+class _EnsureNotCalled[**P]:
+    def __init__(self, wrapped: Callable[P, None]) -> None:
         self._fail = False
         self.__wrapped__ = wrapped
 
-    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> None:
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> None:
         self._fail = True
         self.__wrapped__(*args, **kwargs)
 
@@ -467,7 +399,7 @@ class _DynamicMap(gd.Gandharva):
         ds, clim = _air_temperature()
         dynamicmap = ds.hvplot.image(clim=clim, cmap="cwr")  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
         assert isinstance(dynamicmap, hv.DynamicMap)
-        if self.run_mode == "api" and sys.version_info >= (3, 12):
+        if self.run_mode == "api":
             dynamicmap.opts(hooks=[_EnsureCalled(_hook_image)])
         else:
             dynamicmap.opts(hooks=[_EnsureNotCalled(_hook_image)])
@@ -556,13 +488,10 @@ def _air_temperature() -> tuple[gd.Dataset[Any], tuple[float, float]]:
 
 
 def _check_current_backend(app: gd.Gandharva) -> None:
-    match app.run_mode:
-        case "api" if sys.version_info < (3, 12):
-            assert hv.Store.current_backend == "matplotlib"
-        case "cli":
-            assert hv.Store.current_backend == "matplotlib"
-        case _:
-            assert hv.Store.current_backend == "bokeh"
+    if app.run_mode == "cli":
+        assert hv.Store.current_backend == "matplotlib"
+    else:
+        assert hv.Store.current_backend == "bokeh"
 
 
 def _check_gui_content(
@@ -571,7 +500,7 @@ def _check_gui_content(
     expected: type[pn.viewable.Viewable],
 ) -> None:
     page = app.__panel__()
-    [submit] = page.select(pmui.Button)
+    [submit] = page.select(pn.ui.Button)
     submit.param.trigger("value")
     assert event.wait(60)
     assert page.select(expected)

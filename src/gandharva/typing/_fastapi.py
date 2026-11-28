@@ -21,30 +21,28 @@ __all__ = [
 
 import pathlib
 from collections.abc import Callable, Mapping, Sequence
-from typing import TYPE_CHECKING, Generic, Literal
+from typing import TYPE_CHECKING, Any, Literal, Never, Required
 
 import fastapi
 import logfire
-from opentelemetry.sdk.trace import SpanProcessor
-from typing_extensions import Any, Never, Required, TypedDict, TypeVar
+from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
     from enum import Enum
 
     from fastapi.params import Depends
     from fastapi.routing import APIRoute
+    from opentelemetry.sdk.trace import SpanProcessor
     from starlette.routing import BaseRoute
     from starlette.types import ASGIApp, Lifespan
 
-_T = TypeVar("_T")
 
-
-class _APIRouter(TypedDict, Generic[_T], extra_items=Any, total=False):
+class _APIRouter[T](TypedDict, extra_items=Any, total=False):
     callbacks: list["BaseRoute"] | None
     default_response_class: type[fastapi.Response]
     dependencies: Sequence["Depends"] | None
     generate_unique_id_function: Callable[["APIRoute"], str]
-    lifespan: "Lifespan[_T] | None"
+    lifespan: "Lifespan[T] | None"
     on_shutdown: Never
     on_startup: Never
     redirect_slashes: bool
@@ -129,7 +127,7 @@ class LogfireConfiguration(TypedDict, extra_items=Any, total=False):
     console: logfire.ConsoleOptions | Literal[False] | None
     config_dir: pathlib.Path | str | None
     data_dir: pathlib.Path | str | None
-    additional_span_processors: Sequence[SpanProcessor] | None
+    additional_span_processors: Sequence["SpanProcessor"] | None
     metrics: logfire.MetricsOptions | Literal[False] | None
     scrubbing: logfire.ScrubbingOptions | Literal[False] | None
     inspect_arguments: bool | None

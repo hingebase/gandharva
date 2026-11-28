@@ -12,38 +12,18 @@
 # implied. See the License for the specific language governing
 # permissions and limitations under the License.
 
-__all__ = ["enable_zarr_v3", "from_pydantic_field"]
+__all__ = ["from_pydantic_field"]
 
-import contextlib
-import functools
-import importlib.metadata
-import os
 import posixpath
 import types
-import warnings
 from collections.abc import Callable
-from typing import cast, get_args, get_origin
+from typing import Any, Protocol, assert_never, cast, get_args, get_origin
 
 import pandera.xarray as pa
 import pydantic.fields
 import pydantic_core
 import xarray as xr
-from packaging.version import Version
-from typing_extensions import Any, Protocol, assert_never, override
 from upath import UPath
-
-
-@functools.lru_cache(maxsize=1)
-def enable_zarr_v3() -> contextlib.AbstractContextManager[None, None]:
-    try:
-        zarr = importlib.metadata.version("zarr")
-    except ModuleNotFoundError:
-        pass
-    else:
-        if Version(zarr) >= Version("3"):
-            return contextlib.nullcontext()
-    os.environ["ZARR_V3_EXPERIMENTAL_API"] = "1"
-    return _SuppressFutureWarning()
 
 
 def from_pydantic_field(
@@ -68,30 +48,6 @@ def from_pydantic_field(
     return source, None
 
 
-class _SuppressFutureWarning(contextlib.AbstractContextManager[None, None]):
-    @override
-    def __enter__(self) -> None:
-        # Although zarr only emits the warning once, we always try
-        # catching it in case there is an error before the warning
-        self._ctx = ctx = warnings.catch_warnings()
-        ctx.__enter__()
-        warnings.filterwarnings(
-            "ignore",
-            category=FutureWarning,
-            module="zarr._storage.store",
-        )
-
-    @override
-    def __exit__(
-        self,
-        exc_type: type[BaseException] | None,
-        exc_value: BaseException | None,
-        traceback: types.TracebackType | None,
-        /,
-    ) -> None:
-        self._ctx.__exit__(exc_type, exc_value, traceback)
-
-
 class _Validator(Protocol):
     # More overloads may be added in the future
     def __call__(self, source: UPath, /) -> UPath: ...
@@ -106,14 +62,13 @@ def _upath_to_xarray(
         raise TypeError
     source = validator(source)
     if _zarr_json(source).is_file():
-        with enable_zarr_v3():
-            data = xr.open_zarr(  # pyright: ignore[reportUnknownMemberType]
-                str(source),
-                chunks=cast("Any", None),
-                consolidated=False,
-                storage_options=source.storage_options or None,
-                zarr_format=3,
-            )
+        data = xr.open_zarr(  # pyright: ignore[reportUnknownMemberType]
+            str(source),
+            chunks=cast("Any", None),
+            consolidated=False,
+            storage_options=source.storage_options or None,
+            zarr_format=3,
+        )
     else:
         if source.storage_options:
             raise NotImplementedError
