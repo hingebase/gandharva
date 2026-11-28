@@ -308,6 +308,8 @@ class _Sidebar(lumen.schema.JSONSchema):
                     # apply to the helper text
                     # Truncating the description to the summary line
                     kwargs["helper_text"] = _base.summary(helper_text)
+                if max_items := schema.get("maxItems"):
+                    kwargs["max_items"] = max_items
                 return pn.ui.MultiSelect, kwargs
             case _:
                 return pn.widgets.JSONEditor, {"menu": False, "schema": schema}
