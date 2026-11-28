@@ -7,7 +7,7 @@ name = "gandharva"
 version = "0.0.4"
 description = "All-purpose data science application builder"
 readme = "README.md"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.12,<3.15"
 license = "Apache-2.0"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -24,8 +24,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -37,33 +35,28 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "beautifulsoup4[lxml] >=4.15.0,<5.0.0; python_version >= '3.12'",
+    "beautifulsoup4[lxml] >=4.15.0,<5.0.0",
     "distributed >=2026.1.1",
     "fastapi >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<2.0.0",
     "hypothesis-jsonschema >=0.23.1,<2.0.0",
-    "kiss-headers >=2.4.0,<3.0.0; python_version >= '3.12'",
+    "kiss-headers >=2.4.0,<3.0.0",
     "logfire[fastapi] >=5.2.0,<6.0.0",
-    "lumen >=0.10.1,<2.0.0",
-    "lumen >=1.2.0; python_version >= '3.11'",
-    "lxml >=6.0.1,<7.0.0; python_version >= '3.12'",
+    "lumen >=1.2.0,<2.0.0",
+    "lxml >=6.0.1,<7.0.0",
     "netcdf4 >=1.7.3,<2.0.0",
     "packaging >=26.0.0",
-    "pandera[xarray] >=0.32.1,<2.0.0",
-    "panel >=1.9.1,<2.0.0",
-    "panel >=1.10.1a1; python_version >= '3.12'",
-    "panel-material-ui >=0.13.0,<2.0.0",
+    "pandera[xarray] >=0.33.0,<2.0.0",
+    "panel >=1.11.1,<2.0.0",
+    "panel-material-ui >=0.17.0,<2.0.0",
     "platformdirs >=4.6.0,<5.0.0",
-    "pydantic >=2.12.4,<=2.13.5; python_version < '3.11'",
-    "pydantic >=2.14.0,<4.0.0; python_version >= '3.11'",
-    "pydantic-settings >=2.13.0,<4.0.0",
-    "pydantic-settings >=2.16.0; python_version >= '3.11'",
+    "pydantic >=2.14.0,<4.0.0",
+    "pydantic-settings >=2.16.0,<4.0.0",
     "rich >=14.2.0",
     "rich-argparse >=1.7.2,<2.0.0",
-    "textual-image >=0.8.5,<2.0.0",
-    "textual-image >=0.14.3; python_version >= '3.12'",
+    "textual-image >=0.14.3,<2.0.0",
     "typing-extensions >=4.15.0,<5.0.0",
     "universal-pathlib >=0.3.10,<2.0.0",
-    "zarr >=2.18.3,<4.0.0",
+    "zarr >=3.0.8,<4.0.0",
 ]
 
 [project.optional-dependencies]
@@ -77,12 +70,9 @@ dev = [
     "aiohttp >=3.13.0",
     "attrs >=25.4.0",
     "basedpyright >=1.40.2",
-    "beautifulsoup4[lxml] >=4.15.0",
     "gandharva[typing]",
     "httpx2 >=2.2.0",
     "hvsampledata >=0.1.5",
-    "lxml >=6.0.1",
-    "types-lxml >=2026.2.16",
     "nodejs-wheel-binaries <=20.18.0; sys_platform == 'darwin' and platform_release < '20'",
     "nodejs-wheel-binaries <=22.20.0; sys_platform == 'darwin' and platform_release < '22'",
     "pyproj <=3.6.1; sys_platform == 'darwin' and platform_machine == 'x86_64' and platform_release < '21' and python_version < '3.13'",
@@ -91,6 +81,7 @@ dev = [
     "pytest >=9.2.0",
     "ruff >=0.17.5",
     "tombi >=1.11.2",
+    "types-lxml >=2026.2.16",
     "uvicorn >=0.38.0",
 ]
 
