@@ -15,31 +15,20 @@
 __all__ = [
     "ReturnThePanelWrappedInThisError",
     "is_success",
-    "isclass",
     "undisplayable_info",
     "unreachable",
     "unwrap_annotation",
 ]
 
 import dataclasses
-import sys
-import types
-from typing import ForwardRef, Generic, NoReturn, cast
+from typing import Any, ForwardRef, Generic, NoReturn, cast
 
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import panel as pn
 import param
 from holoviews.plotting import util  # pyright: ignore[reportMissingTypeStubs]
-from typing_extensions import Any, TypeForm, TypeVar, evaluate_forward_ref
+from typing_extensions import TypeForm, TypeVar, evaluate_forward_ref
 from typing_inspection import introspection, typing_objects
-
-if sys.version_info >= (3, 11):
-    from inspect import isclass
-else:
-    from typing_extensions import TypeIs
-
-    def isclass(x: object, /) -> TypeIs[type[object]]:
-        return not isinstance(x, types.GenericAlias) and isinstance(x, type)
 
 _T = TypeVar("_T", bound=pn.viewable.Viewable, default=pn.viewable.Viewable)
 

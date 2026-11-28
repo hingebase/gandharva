@@ -23,7 +23,16 @@ import keyword
 import logging
 import sys
 from collections.abc import Callable, Generator, Mapping, Sequence
-from typing import TYPE_CHECKING, Annotated, ClassVar, cast, get_origin
+from typing import (
+    TYPE_CHECKING,
+    Annotated,
+    Any,
+    ClassVar,
+    Unpack,
+    cast,
+    get_origin,
+    override,
+)
 
 import hvplot  # pyright: ignore[reportMissingTypeStubs]
 import pydantic.alias_generators
@@ -35,7 +44,6 @@ from pydantic._internal import _config  # ruff: ignore[import-private-name]
 from pydantic.fields import FieldInfo
 from pydantic_settings import BaseSettings, PydanticBaseSettingsSource
 from rich.text import Text
-from typing_extensions import Any, Unpack, override
 from typing_inspection import introspection
 
 import gandharva as gd
@@ -176,14 +184,11 @@ class App(_base.App):
                 message = f"Gandharva is incompatible with {parent} classes"
                 raise gd.ApplicationBuilderError(message)
 
-        bases = tuple(filter(App.__subclasscheck__, reversed(cls.__bases__)))
-        namespace = dict(vars(cls))
-        if sys.version_info >= (3, 11):
-            config_wrapper = _config.ConfigWrapper.for_model(
-                bases, namespace, dict(kwargs))
-        else:
-            config_wrapper = _config.ConfigWrapper.for_model(
-                bases, namespace, cls.__annotations__, dict(kwargs))
+        config_wrapper = _config.ConfigWrapper.for_model(
+            tuple(filter(App.__subclasscheck__, reversed(cls.__bases__))),
+            dict(vars(cls)),
+            dict(kwargs),
+        )
         cls.model_config = cast(
             "pydantic_settings.SettingsConfigDict",
             config_wrapper.config_dict,
@@ -249,7 +254,7 @@ class App(_base.App):
                 "If you want sub-applications, use @Gandharva.register."
             )
             raise gd.ApplicationBuilderError(message)
-        ann = cast("type", Annotated[(v, *metadata)] if metadata else v)
+        ann = cast("type", Annotated[v, *metadata] if metadata else v)
         try:
             default = getattr(cls, k)
         except AttributeError:

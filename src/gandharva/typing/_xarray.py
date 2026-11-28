@@ -19,14 +19,11 @@ from typing import TYPE_CHECKING
 
 import hvplot.xarray  # pyright: ignore[reportMissingTypeStubs]  # ruff: ignore[typing-only-third-party-import]
 import pandera.typing.xarray as xr
-from typing_extensions import TypeVar
-
-_T = TypeVar("_T")
 
 if TYPE_CHECKING:
     import metpy  # pyright: ignore[reportMissingTypeStubs]
 
-    class Dataset(xr.Dataset[_T]):
+    class Dataset[T](xr.Dataset[T]):
         @property
         def interactive(self) -> hvplot.xarray.XArrayInteractive: ...
         @property

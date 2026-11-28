@@ -23,7 +23,7 @@ import tempfile
 import threading
 import time
 from collections.abc import Callable, Generator
-from typing import ClassVar
+from typing import Any, ClassVar, override
 
 import fastapi.staticfiles
 import numpy as np
@@ -35,11 +35,8 @@ import pytest
 import uvicorn
 import xarray as xr
 from fastapi.testclient import TestClient
-from typing_extensions import Any, TypeVarTuple, Unpack, override
 
 import gandharva as gd
-
-_Ts = TypeVarTuple("_Ts")
 
 
 def test_default_protection() -> None:
@@ -188,9 +185,9 @@ class _MetadataWriter(gd.Gandharva):
 
 
 @contextlib.contextmanager
-def _daemon_thread(
-    target: Callable[[Unpack[_Ts]], object],
-    *args: Unpack[_Ts],
+def _daemon_thread[*Ts](
+    target: Callable[[*Ts], object],
+    *args: *Ts,
 ) -> Generator[None]:
     thread = threading.Thread(target=target, args=args, daemon=True)
     thread.start()

@@ -18,37 +18,34 @@ import abc
 import itertools
 import json
 from collections.abc import Iterator
-from typing import Generic, TypeGuard, cast
+from typing import TypeGuard, cast
 
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib.figure as mfigure
 import panel as pn
 from pydantic import JsonValue
-from typing_extensions import TypeVar
 
 _Atom = str | bool | int | float | None
-LongTable = Iterator[tuple[_Atom, ...]]
-WideTable = list[dict[str, _Atom]]
+type LongTable = Iterator[tuple[_Atom, ...]]
+type WideTable = list[dict[str, _Atom]]
 
 _PlotTypes = pn.pane.HoloViews | pn.pane.Matplotlib
-_TableT = TypeVar("_TableT")
-_TextT = TypeVar("_TextT")
 
 
-class RichDisplay(abc.ABC, Generic[_TextT, _TableT]):
+class RichDisplay[TextT, TableT](abc.ABC):
     @abc.abstractmethod
-    def text(self, data: str) -> _TextT:
+    def text(self, data: str) -> TextT:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def long_table(self, data: LongTable) -> _TableT:
+    def long_table(self, data: LongTable) -> TableT:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def wide_table(self, data: WideTable) -> _TableT:
+    def wide_table(self, data: WideTable) -> TableT:
         raise NotImplementedError
 
-    def element(self, data: JsonValue) -> _TextT | _TableT:
+    def element(self, data: JsonValue) -> TextT | TableT:
         try:
             if isinstance(data, dict):
                 return self._long_table(_flatten_dict(data))
@@ -67,7 +64,7 @@ class RichDisplay(abc.ABC, Generic[_TextT, _TableT]):
             data = str(data)
         return self.text(data)
 
-    def _long_table(self, data: LongTable) -> _TableT:
+    def _long_table(self, data: LongTable) -> TableT:
         try:
             values, *keys = itertools.zip_longest(*data, fillvalue="")
         except ValueError:

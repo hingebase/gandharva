@@ -22,13 +22,13 @@ import logging
 import os
 from collections.abc import Mapping
 from email.message import Message
-from typing import TYPE_CHECKING, ClassVar, Literal
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, final
 
 import packaging.utils
 import platformdirs
 import pydantic.alias_generators
 import upath
-from typing_extensions import Any, TypeForm, final
+from typing_extensions import TypeForm
 
 if TYPE_CHECKING:
     from logging import _ExcInfoType  # pyright: ignore[reportPrivateUsage]
@@ -66,7 +66,7 @@ class App(abc.ABC):
         for distribution_name in cls.__module__.split(".", 1)[0], "gandharva":
             try:
                 meta = importlib.metadata.metadata(distribution_name)
-            except ModuleNotFoundError:  # ruff: ignore[try-except-in-loop]
+            except ModuleNotFoundError:
                 pass
             else:
                 if isinstance(meta, Message):

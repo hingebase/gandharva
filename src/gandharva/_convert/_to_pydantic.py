@@ -15,12 +15,11 @@
 __all__ = ["to_pydantic_field"]
 
 import types
-from typing import cast, get_origin
+from typing import assert_never, cast, get_origin
 
 import upath
 import xarray as xr
 from pydantic.fields import FieldInfo
-from typing_extensions import assert_never
 
 import gandharva as gd
 

@@ -21,8 +21,7 @@ import logging
 import os
 import types
 from io import BytesIO
-
-from typing_extensions import override
+from typing import override
 
 TESTING = "PYTEST_VERSION" in os.environ
 

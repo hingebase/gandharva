@@ -14,10 +14,11 @@
 
 """Test sub-applications."""
 
+from typing import override
+
 import fastapi.testclient
 import pydantic_settings
 import pytest
-from typing_extensions import override
 
 import gandharva as gd
 

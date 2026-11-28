@@ -14,14 +14,12 @@
 
 """Test automatic conversion from input fields."""
 
-from typing import Annotated
+from typing import Annotated, override
 
 import fastapi.testclient
 import panel as pn
-import panel_material_ui as pmui
 import pydantic
 import pydantic_settings
-from typing_extensions import override
 
 import gandharva as gd
 
@@ -67,7 +65,7 @@ def test_nested_types_gui() -> None:
 def test_union_type_gui() -> None:
     """Test union-typed input fields in GUI mode."""
     text, editor, row = _sidebar(_App2)
-    assert isinstance(text, pmui.TextInput)
+    assert isinstance(text, pn.ui.TextInput)
     assert isinstance(editor, pn.widgets.JSONEditor)
     _assert_submit_button(row)
     adapter = pydantic.TypeAdapter(dict[str, pydantic.JsonValue])
@@ -113,16 +111,16 @@ class _App2(gd.Gandharva):
 
 
 def _assert_submit_button(row: pn.viewable.Viewable) -> None:
-    assert isinstance(row, pmui.Row)
+    assert isinstance(row, pn.ui.Row)
     space1, button, space2 = row
-    assert isinstance(button, pmui.Button)
+    assert isinstance(button, pn.ui.Button)
     assert isinstance(space1, pn.Spacer)
     assert isinstance(space2, pn.Spacer)
 
 
 def _sidebar(app: type[gd.Gandharva]) -> list[pn.viewable.Viewable]:
     page = pn.panel(app)  # pyright: ignore[reportUnknownMemberType]
-    assert isinstance(page, pmui.Page)
+    assert isinstance(page, pn.ui.Page)
     sidebar = page.sidebar  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
     assert isinstance(sidebar, list)
     return sidebar  # pyright: ignore[reportUnknownVariableType]
