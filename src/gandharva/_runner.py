@@ -115,6 +115,15 @@ class _GUI(pydantic_settings.BaseSettings):
         pydantic.PositiveInt,
         gd.Field(description="Duration in seconds before a session expires"),
     ] = 300
+    use_xheaders: Annotated[
+        pydantic_settings.CliToggleFlag[bool],
+        gd.Field(
+            description=(
+                "Trust incoming X-Real-Ip, X-Forwarded-For, X-Scheme and "
+                "X-Forwarded-Proto request headers"
+            ),
+        ),
+    ] = False
 
     def serve(self, panels: dict[str, Any]) -> None:
         pn.extension(notifications=True)
@@ -128,6 +137,7 @@ class _GUI(pydantic_settings.BaseSettings):
             use_index=False,
             ico_path=self.ico_path,
             session_token_expiration=self.session_token_expiration,
+            use_xheaders=self.use_xheaders,
         )
 
 
