@@ -22,9 +22,9 @@ All-purpose data science application builder.
   ``` sh
   conda install -c https://prefix.dev/hingebase/gandharva -c conda-forge --override-channels gandharva
   ```
-- pixi >=0.82.1
+- pixi >=0.86.0
   ``` sh
-  pixi workspace channel add --prepend https://prefix.dev/hingebase/gandharva
+  pixi workspace channel prepend https://prefix.dev/hingebase/gandharva
   pixi add gandharva
   ```
 ## Usage
