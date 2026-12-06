@@ -21,17 +21,11 @@ import hvplot.xarray  # pyright: ignore[reportMissingTypeStubs]  # ruff: ignore[
 import pandera.typing.xarray as xr
 
 if TYPE_CHECKING:
-    import metpy  # pyright: ignore[reportMissingTypeStubs]
-
     class Dataset[T](xr.Dataset[T]):
         @property
         def interactive(self) -> hvplot.xarray.XArrayInteractive: ...
-        @property
-        def hvplot(self) -> hvplot.hvPlot: ...
-        @property
-        def metpy(self) -> metpy.MetPyDatasetAccessor: ...
 else:
     with contextlib.suppress(ImportError):
-        import metpy  # ruff: ignore[typing-only-third-party-import]
+        import metpy  # ruff: ignore[unused-import]
 
     Dataset = xr.Dataset

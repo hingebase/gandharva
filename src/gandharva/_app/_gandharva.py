@@ -46,7 +46,6 @@ from . import _base, _fastapi, _panel
 
 if TYPE_CHECKING:
     from _typeshed import StrPath
-    from metpy import MetPyDatasetAccessor  # pyright: ignore[reportMissingTypeStubs]
     from tornado.httputil import HTTPServerRequest
 
 _PlotTypes = mfigure.Figure | animation.TimedAnimation | pn.pane.Matplotlib
@@ -332,7 +331,7 @@ class Gandharva(_fastapi.App, _panel.App):
         model: type[pa.DatasetModel] | None,
     ) -> xr.Dataset:
         try:
-            metpy = cast("MetPyDatasetAccessor", source.metpy)
+            metpy = source.metpy
         except AttributeError:
             pass
         else:

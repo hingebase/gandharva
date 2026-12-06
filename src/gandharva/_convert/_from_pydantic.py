@@ -17,7 +17,7 @@ __all__ = ["from_pydantic_field"]
 import posixpath
 import types
 from collections.abc import Callable
-from typing import Any, Protocol, assert_never, cast, get_args, get_origin
+from typing import Protocol, assert_never, cast, get_args, get_origin
 
 import pandera.xarray as pa
 import pydantic.fields
@@ -62,11 +62,15 @@ def _upath_to_xarray(
         raise TypeError
     source = validator(source)
     if _zarr_json(source).is_file():
+        if storage_options := source.storage_options:
+            storage_options = dict(storage_options)
+        else:
+            storage_options = None
         data = xr.open_zarr(  # pyright: ignore[reportUnknownMemberType]
             str(source),
-            chunks=cast("Any", None),
+            chunks=None,
             consolidated=False,
-            storage_options=source.storage_options or None,
+            storage_options=storage_options,
             zarr_format=3,
         )
     else:
