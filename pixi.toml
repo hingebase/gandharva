@@ -2,7 +2,7 @@
 #:schema https://pixi.prefix.dev/v0.85.0/schema/manifest/schema.json
 
 [workspace]
-channels = ["conda-forge", "pyviz"]
+channels = ["conda-forge", "pyviz", "https://prefix.dev/github-releases"]
 platforms = [
     "linux-64",
     "linux-aarch64",
@@ -17,6 +17,7 @@ requires-pixi = ">=0.85.0"
 [workspace.dependencies]
 ruff = ">=0.17.5"
 tombi = ">=1.11.2"
+uv = ">=0.13.14"
 
 [package]
 publish = true
@@ -29,8 +30,11 @@ channels = ["https://prefix.dev/hingebase/catalina-backports"]
 [package.build.config]
 ignore-pypi-mapping = true
 
-[package.host-dependencies]
-uv = ">=0.10.2,<0.14.0"
+[package.host-dependencies."if(host_platform == 'osx-64')"]
+uv = { version = ">=0.13.14,<0.14.0", channel = "https://prefix.dev/github-releases" }
+
+[package.host-dependencies."if(host_platform != 'osx-64')"]
+uv = ">=0.13.14,<0.14.0"
 
 [package.run-dependencies]
 beautifulsoup4 = ">=4.15.0,<5.0.0"
@@ -73,13 +77,6 @@ pdfplumber = { version = "==0.11.10", build = "pyhcf101f3_1" }
 pycairo = { version = "<=1.26.1", when = "__unix" }
 pygobject = { version = "<=3.48.2", when = "__unix" }
 
-[target]
-linux-64 = { dependencies = { libblas = { build = "*_mkl" } } }
-linux-aarch64 = { dependencies = { libblas = { build = "*_openblas" } } }
-# https://conda-forge.org/news/2025/07/31/new-accelerate-macos/
-osx = { dependencies = { libblas = { build = "*accelerate" } } }
-win-64 = { dependencies = { libblas = { build = "*_mkl" } } }
-
 [dependencies]
 aiohttp = ">=3.13.0"
 attrs = ">=25.4.0"
@@ -91,11 +88,30 @@ hvsampledata = ">=0.1.5"
 lumen = { channel = "pyviz" }
 pytest = ">=9.2.0"
 types-lxml = ">=2026.2.16"
-uv = ">=0.10.2"
 uvicorn = ">=0.38.0"
 
+[target.linux-64.dependencies]
+libblas = { build = "*_mkl" }
+uv = { workspace = true }
+
+[target.linux-aarch64.dependencies]
+libblas = { build = "*_openblas" }
+uv = { workspace = true }
+
+[target.osx-64.dependencies]
+libblas = { build = "*accelerate" }
+uv = { version = ">=0.13.14", channel = "https://prefix.dev/github-releases" }
+
+[target.osx-arm64.dependencies]
+libblas = { build = "*accelerate" }
+uv = { version = ">=0.13.14", channel = "https://prefix.dev/github-releases" }
+
+[target.win-64.dependencies]
+libblas = { build = "*_mkl" }
+uv = { workspace = true }
+
 [environments]
-default = ["py312", "catalina", "tests"]
+default = ["py312", "catalina"]
 py313 = ["py313", "catalina"]
 py314 = ["py314"]
 
@@ -115,6 +131,35 @@ pydantic-core = { channel = "https://prefix.dev/hingebase/gandharva" }
 [feature.py312.dependencies]
 python-gil = "3.12.*"
 
+[feature.py312.target.linux.dependencies]
+ruff = { workspace = true }
+tombi = { workspace = true }
+
+[feature.py312.target.osx-64.dependencies]
+ruff = { version = ">=0.17.5", channel = "https://prefix.dev/github-releases" }
+tombi = { version = ">=1.11.2", channel = "https://prefix.dev/github-releases" }
+
+[feature.py312.target.osx-arm64.dependencies]
+ruff = { workspace = true }
+tombi = { workspace = true }
+
+[feature.py312.target.win-64.dependencies]
+ruff = { workspace = true }
+tombi = { workspace = true }
+
+[feature.py312.tasks]
+test = [
+    { task = "pytest", environment = "default" },
+    { task = "pytest", environment = "py313" },
+    { task = "pytest", environment = "py314" },
+]
+
+[feature.py312.target.osx-64.tasks]
+test = [
+    { task = "pytest", environment = "default" },
+    { task = "pytest", environment = "py313" },
+]
+
 [feature.py313.dependencies]
 python-gil = "3.13.*"
 
@@ -133,38 +178,6 @@ python-gil = "3.14.*"
 
 [feature.py314.target.osx-64.dependencies]
 markitdown = { channel = "conda-pypi" }
-
-[feature.tests]
-channels = ["conda-forge", "https://prefix.dev/github-releases"]
-
-[feature.tests.target.linux.dependencies]
-ruff = { workspace = true }
-tombi = { workspace = true }
-
-[feature.tests.target.osx-64.dependencies]
-ruff = { version = ">=0.17.5", channel = "https://prefix.dev/github-releases" }
-tombi = { version = ">=1.11.2", channel = "https://prefix.dev/github-releases" }
-
-[feature.tests.target.osx-arm64.dependencies]
-ruff = { workspace = true }
-tombi = { workspace = true }
-
-[feature.tests.target.win-64.dependencies]
-ruff = { workspace = true }
-tombi = { workspace = true }
-
-[feature.tests.tasks]
-test = [
-    { task = "pytest", environment = "default" },
-    { task = "pytest", environment = "py313" },
-    { task = "pytest", environment = "py314" },
-]
-
-[feature.tests.target.osx-64.tasks]
-test = [
-    { task = "pytest", environment = "default" },
-    { task = "pytest", environment = "py313" },
-]
 
 [tasks]
 pytest = "pytest"
