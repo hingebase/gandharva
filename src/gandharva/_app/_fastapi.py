@@ -112,7 +112,7 @@ class _PanelASGI(asgi.PanelASGI):
                 return
             try:
                 href = str(_href(scope))
-            except Exception as e:  # ruff: ignore[blind-except]
+            except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
                 await _unknown_href(e, send)
                 return
             try:

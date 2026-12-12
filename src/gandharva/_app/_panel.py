@@ -114,7 +114,7 @@ class App(_pydantic.App):
 
     @classmethod
     def __panel__(cls) -> pn.ui.Page:
-        async def main(clicked: bool) -> "Viewable":  # ruff: ignore[boolean-type-hint-positional-argument]
+        async def main(clicked: bool) -> "Viewable":  # ruff: ignore[boolean-annotated-positional-parameter]
             mpl.use("agg")  # This takes ~1 μs if the backend is already "agg"
             loop = asyncio.get_running_loop()
             if loop not in _locks:
@@ -240,7 +240,7 @@ class App(_pydantic.App):
                 notification_area.clear()
             try:
                 result = cls._panel_main(loop, *args, clicked=clicked)
-            except Exception as e:  # ruff: ignore[blind-except]
+            except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
                 _convert.reset_contextbar(args[2], args[3])
                 result = _convert.gui_error_handler(e)
             return result, stack.pop_all()
