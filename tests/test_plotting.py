@@ -302,6 +302,10 @@ def test_video_cli() -> None:
     pydantic_settings.CliApp.run(_Main.to_cli(), cli_args=["holo-map"])
 
 
+@pytest.mark.skipif(
+    os.getenv("PIXI_PROJECT_NAME") != "gandharva",
+    reason="This test is not portable",
+)
 @_check_fresh
 def test_video_gui() -> None:
     """Animations should be converted to videos in GUI mode."""
