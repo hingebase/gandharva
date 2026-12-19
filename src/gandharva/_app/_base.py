@@ -19,13 +19,11 @@ import contextlib
 import importlib.metadata
 import inspect
 import logging
-import os
 from collections.abc import Mapping
 from email.message import Message
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, final
 
 import packaging.utils
-import platformdirs
 import pydantic.alias_generators
 import upath
 from typing_extensions import TypeForm
@@ -233,8 +231,4 @@ def _extra(
     return merged
 
 
-os.environ.setdefault(
-    "HYPOTHESIS_STORAGE_DIRECTORY",
-    platformdirs.user_cache_dir("gandharva", appauthor=False),
-)
 _logger = logging.getLogger("_gandharva")
