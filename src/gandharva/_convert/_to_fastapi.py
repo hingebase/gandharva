@@ -241,11 +241,15 @@ def _exception_handler(
     if media_type == "text/html":
         pane = _convert.gui_error_handler(exc)
         return fastapi.responses.HTMLResponse(to_html(pane))
-    logger = logging.getLogger("gandharva")
-    logger.error("Application error", exc_info=exc)
+    if isinstance(exc, _utils.AbortedError):
+        status_code = 400
+    else:
+        status_code = 500
+        logger = logging.getLogger("gandharva")
+        logger.error("Application error", exc_info=exc)
     if media_type == "application/json":
         return _schema_conformable_json_response(response_model, exc)
-    return fastapi.Response(status_code=500)
+    return fastapi.Response(status_code=status_code)
 
 
 @_exception_handler.register
@@ -305,7 +309,7 @@ def _schema_conformable_json_response(
     headers: starlette.datastructures.Headers | None = None,
 ) -> fastapi.responses.JSONResponse:
     content = _to_json(exc, {id(exc)})
-    content["code"] = 1
+    content.setdefault("code", 1)
     content.setdefault("errors", [])
     try:
         example = _example(response_model)
@@ -377,3 +381,11 @@ def _(
         "message": f"{n} validation error{'s' if n != 1 else ''}",
         "errors": fastapi.encoders.jsonable_encoder(errors),
     }
+
+
+@_to_json.register
+def _(
+    exc: _utils.AbortedError,
+    _seen: set[int],
+) -> dict[str, pydantic.JsonValue]:
+    return {"message": str(exc), "code": exc.api_code}

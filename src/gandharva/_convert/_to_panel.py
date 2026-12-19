@@ -111,6 +111,11 @@ def _(exc: pydantic.ValidationError, _seen: set[int]) -> pn.ui.Alert:
     return alert(pn.pane.HTML(_html_escape(content)), title=title)
 
 
+@_gui_error_handler_impl.register
+def _(exc: _utils.AbortedError, _seen: set[int]) -> pn.ui.Alert:
+    return alert(pn.pane.HTML(_html_escape(str(exc))))
+
+
 @_gui_error_handler_impl.register(_utils.ReturnThePanelWrappedInThisError)
 def _(
     exc: _utils.ReturnThePanelWrappedInThisError[pn.ui.Alert],
