@@ -36,6 +36,8 @@ import pydantic
 import starlette.exceptions
 from matplotlib import animation
 from panel.pane import HTML, DataFrame
+from panel.ui import Alert
+from panel.viewable import Viewable
 
 from gandharva import _utils
 from gandharva._typing import Gandharva
@@ -46,8 +48,8 @@ _ANSI_ESCAPE = re.compile(r"\033\[[0-9;]*m")  # Taken from pn.io.handlers
 _SPACES = re.compile(r"  +")
 
 
-def alert(obj: object, *, title: str | None = None) -> pn.ui.Alert:
-    return pn.ui.Alert(
+def alert(obj: object, *, title: str | None = None) -> Alert:
+    return Alert(
         obj,
         margin=5,
         severity="error",
@@ -56,12 +58,12 @@ def alert(obj: object, *, title: str | None = None) -> pn.ui.Alert:
     )
 
 
-def gui_error_handler(exc: Exception) -> pn.ui.Alert:
+def gui_error_handler(exc: Exception) -> Alert:
     return _gui_error_handler_impl(exc, {id(exc)})
 
 
 @functools.singledispatch
-def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> pn.ui.Alert:
+def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> Alert:
     exc_type = type(exc)
     exc_traceback = exc.__traceback__
     te = traceback.TracebackException(
@@ -73,7 +75,7 @@ def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> pn.ui.Alert:
     te.exceptions = None
     te.stack.__class__ = _StackSummary
     pane = alert(
-        pn.pane.HTML(_html_escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
+        HTML(_html_escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
         title=exc_type.__name__ if exc_traceback else None,
     )
     if isinstance(exc, ExceptionGroup):
@@ -89,38 +91,38 @@ def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> pn.ui.Alert:
 
 
 @_gui_error_handler_impl.register
-def _(exc: starlette.exceptions.HTTPException, _seen: set[int]) -> pn.ui.Alert:
+def _(exc: starlette.exceptions.HTTPException, _seen: set[int]) -> Alert:
     content = cast("object", exc.detail)
     if not isinstance(content, str):
         content = json.dumps(content, ensure_ascii=False, indent=2)
-    return alert(pn.pane.HTML(_html_escape(content)))
+    return alert(HTML(_html_escape(content)))
 
 
 @_gui_error_handler_impl.register
 def _(
     exc: fastapi.exceptions.RequestValidationError,
     _seen: set[int],
-) -> pn.ui.Alert:
+) -> Alert:
     title, content = str(exc).split(":\n", 1)
-    return alert(pn.pane.HTML(_html_escape(content)), title=title)
+    return alert(HTML(_html_escape(content)), title=title)
 
 
 @_gui_error_handler_impl.register
-def _(exc: pydantic.ValidationError, _seen: set[int]) -> pn.ui.Alert:
+def _(exc: pydantic.ValidationError, _seen: set[int]) -> Alert:
     title, content = str(exc).split("\n", 1)
-    return alert(pn.pane.HTML(_html_escape(content)), title=title)
+    return alert(HTML(_html_escape(content)), title=title)
 
 
 @_gui_error_handler_impl.register
-def _(exc: _utils.AbortedError, _seen: set[int]) -> pn.ui.Alert:
-    return alert(pn.pane.HTML(_html_escape(str(exc))))
+def _(exc: _utils.AbortedError, _seen: set[int]) -> Alert:
+    return alert(HTML(_html_escape(str(exc))))
 
 
 @_gui_error_handler_impl.register(_utils.ReturnThePanelWrappedInThisError)
 def _(
-    exc: _utils.ReturnThePanelWrappedInThisError[pn.ui.Alert],
+    exc: _utils.ReturnThePanelWrappedInThisError[Alert],
     _seen: set[int],
-) -> pn.ui.Alert:
+) -> Alert:
     return exc.obj
 
 
@@ -135,7 +137,7 @@ def to_panel(
     app: type[Gandharva],
     contextbar: pn.rx,
     contextbar_open: pn.rx,
-) -> pn.viewable.Viewable:
+) -> Viewable:
     reset_contextbar(contextbar, contextbar_open)
     data = fastapi.encoders.jsonable_encoder(value)
     return _RichDisplay(app).element(data)
@@ -143,11 +145,11 @@ def to_panel(
 
 @to_panel.register
 def _(
-    value: pn.viewable.Viewable,
+    value: Viewable,
     app: type[Gandharva],
     contextbar: pn.rx,
     contextbar_open: pn.rx,
-) -> pn.viewable.Viewable:
+) -> Viewable:
     del app
     reset_contextbar(contextbar, contextbar_open)
     return value
@@ -159,10 +161,10 @@ def _(
     app: type[Gandharva],
     contextbar: pn.rx,
     contextbar_open: pn.rx,
-) -> pn.viewable.Viewable:
+) -> Viewable:
     del app
     if info := _utils.undisplayable_info(value, html=True):
-        return alert(pn.pane.HTML(info), title="TypeError")
+        return alert(HTML(info), title="TypeError")
     pane = pn.ui.HoloViews(
         value,
         widget_layout=pn.ui.Column,
