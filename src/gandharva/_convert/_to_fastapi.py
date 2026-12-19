@@ -26,7 +26,7 @@ import sys
 import tempfile
 import warnings
 from collections.abc import AsyncIterator, Callable, Coroutine, Iterator
-from typing import Any, cast, override
+from typing import Annotated, Any, cast, override
 
 import fastapi.encoders
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
@@ -44,12 +44,21 @@ from bokeh.resources import CDN, INLINE
 from matplotlib import animation
 from typing_extensions import TypeForm
 
+import gandharva as gd
 from gandharva import _convert, _utils, exceptions, testing
 from gandharva._typing import Gandharva
 
 _AnyIterator = (AsyncIterator, Iterator)
 _Binary = bytes | memoryview
+_Code = Annotated[
+    int,
+    gd.Field(description="Zero on success, non-zero on failure"),
+]
+_Errors = Annotated[list[Any], gd.Field(description="Sub-errors, if any")]
 _HoloVizTypes = pn.viewable.Viewable | hv.core.Dimensioned
+_Message = Annotated[str, gd.Field(description="Error message")]
+
+_data = gd.Field(description="Response data")
 
 
 class APIRoute(fastapi.routing.APIRoute):
@@ -95,23 +104,16 @@ def to_response_model(
         kwargs["response_model"] = pydantic.create_model(
             model_name,
             __config__={"extra": "forbid"},
-            code=int,
-            message=str,
-            data=data,
-            errors=list[Any],
+            code=_Code,
+            message=_Message,
+            data=Annotated[data, _data],  # pyright: ignore[reportArgumentType]
+            errors=_Errors,
         )
     except pydantic.PydanticSchemaGenerationError:
         pass
     else:
         return False
-    kwargs["response_model"] = pydantic.create_model(
-        model_name,
-        __config__={"extra": "forbid"},
-        code=int,
-        message=str,
-        data=Any,
-        errors=list[Any],
-    )
+    kwargs["response_model"] = __Response
     ann = _utils.unwrap_annotation(data)
     return _to_responses(ann, kwargs["responses"])
 
@@ -186,6 +188,15 @@ def _(value: mfigure.Figure, app: Gandharva) -> fastapi.Response:
         f = stack.enter_context(io.BytesIO())
         value.savefig(f, format=fmt)  # pyright: ignore[reportUnknownMemberType]
         return fastapi.Response(f.getvalue(), media_type=media_type)
+
+
+class __Response(pydantic.BaseModel):
+    model_config = pydantic.ConfigDict(extra="forbid")
+
+    code: _Code
+    message: _Message
+    data: Annotated[Any, _data]
+    errors: _Errors
 
 
 def _example(response_model: type[pydantic.BaseModel]) -> pydantic.JsonValue:

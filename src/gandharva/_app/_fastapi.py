@@ -19,6 +19,7 @@ import contextlib
 import contextvars
 import dataclasses
 import functools
+import http
 import logging
 import os
 import types
@@ -465,7 +466,7 @@ class App(_pydantic.App):
             cls.fastapi_apiroute_params(),
             path="/",
             endpoint=endpoint,  # pyright: ignore[reportUnknownArgumentType]
-            responses={},
+            responses={"4XX": {"content": {}}, "5XX": {"content": {}}},
             methods=[method],
             name=cls.__name__,
             route_class_override=_convert.APIRoute,
@@ -497,7 +498,7 @@ class App(_pydantic.App):
             tracker.panels.append("".join(tracker.prefix) or "/")
 
         # Remove the default `application/json` from OpenAPI
-        if kwargs["responses"]:
+        if http.HTTPStatus.OK in kwargs["responses"]:
             kwargs["response_class"] = fastapi.Response
 
         router.add_api_route(**kwargs)
