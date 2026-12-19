@@ -15,10 +15,12 @@
 __all__ = ["Dataset"]
 
 import contextlib
+import os
 from typing import TYPE_CHECKING
 
 import hvplot.xarray  # pyright: ignore[reportMissingTypeStubs]  # ruff: ignore[typing-only-third-party-import]
 import pandera.typing.xarray as xr
+import platformdirs
 
 if TYPE_CHECKING:
     class Dataset[T](xr.Dataset[T]):
@@ -29,3 +31,9 @@ else:
         import metpy  # ruff: ignore[unused-import]
 
     Dataset = xr.Dataset
+
+
+os.environ.setdefault(
+    "HYPOTHESIS_STORAGE_DIRECTORY",
+    platformdirs.user_cache_dir("gandharva", appauthor=False),
+)
