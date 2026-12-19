@@ -24,6 +24,7 @@ import sys
 import tempfile
 from typing import TYPE_CHECKING, override
 
+import fastapi.encoders
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib.figure as mfigure
 import matplotlib.pyplot as plt
@@ -54,7 +55,7 @@ def to_cli(value: object, app: Gandharva, *, json: bool = False) -> None:
 @functools.singledispatch
 def _to_cli(value: object, app: Gandharva) -> None:
     del app
-    data = pydantic_core.to_jsonable_python(value)
+    data = fastapi.encoders.jsonable_encoder(value)
     elem = _RichDisplay().element(data)
     rich.print(elem)
 

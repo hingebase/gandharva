@@ -19,7 +19,6 @@ import contextlib
 import contextvars
 import dataclasses
 import functools
-import io
 import logging
 import os
 import types
@@ -56,7 +55,6 @@ import panel as pn
 import starlette.exceptions
 import starlette.types
 from anyio.from_thread import threadlocals  # pyright: ignore[reportPrivateImportUsage]
-from bokeh.resources import CDN, INLINE
 from bokeh.server.request import ServerRequest
 from distributed.scheduler import RLock  # pyright: ignore[reportPrivateImportUsage]
 from panel.io import application, asgi
@@ -437,33 +435,53 @@ class App(_pydantic.App):
             lf.instrument_fastapi(app)
         return app
 
-    def _fastapi_main(self) -> object:
-        with self.auto_plotting_backend():
-            try:
-                result = self.main()
-                return _convert.to_response(result, self)
-            except _utils.ReturnThePanelWrappedInThisError:
-                raise
-            except starlette.exceptions.HTTPException:
-                raise
-            except Exception:  # TODO(): #19
-                logger = logging.getLogger("gandharva")
-                logger.exception("Application error")
-                return fastapi.Response(status_code=500)
+    @classmethod
+    def _fastapi_apiroute_params(cls) -> dict[str, Any]:
+        model = cls.to_pydantic()
+        if model.__pydantic_fields__:
+            method = "POST"
+
+            @no_type_check
+            def endpoint(
+                request: fastapi.Request,
+                body: Annotated[model, fastapi.Body()],
+            ) -> object:
+                self = cls(run_mode="api")
+                self.fastapi_request = request
+                with self.from_pydantic(body), self.auto_plotting_backend():
+                    result = self.main()
+                    return _convert.to_response(result, self)
+        else:
+            method = "GET"
+
+            def endpoint(request: fastapi.Request) -> object:
+                self = cls(run_mode="api")
+                self.fastapi_request = request
+                with self.auto_plotting_backend():
+                    result = self.main()
+                    return _convert.to_response(result, self)
+
+        return dict(
+            cls.fastapi_apiroute_params(),
+            path="/",
+            endpoint=endpoint,  # pyright: ignore[reportUnknownArgumentType]
+            responses={},
+            methods=[method],
+            name=cls.__name__,
+            route_class_override=_convert.APIRoute,
+        )
 
     @classmethod
     def _fastapi_routes(
         cls,
-        router: fastapi.APIRouter | fastapi.FastAPI,
+        router_like: fastapi.APIRouter | fastapi.FastAPI,
         tracker: _PanelTracker | None = None,
     ) -> None:
-        responses: dict[int | str, dict[str, Any]] = {}
-        kwargs: dict[str, Any] = dict(
-            cls.fastapi_apiroute_params(),
-            path="/",
-            responses=responses,
-            name=cls.__name__,
-        )
+        if isinstance(router_like, fastapi.FastAPI):
+            router = router_like.router
+        else:
+            router = router_like
+        kwargs = cls._fastapi_apiroute_params()
         if leaf := _convert.to_response_model(
             f"__Response_{cls.__name__}",
             cls.main_return_annotation(),
@@ -479,28 +497,10 @@ class App(_pydantic.App):
             tracker.panels.append("".join(tracker.prefix) or "/")
 
         # Remove the default `application/json` from OpenAPI
-        if responses:
+        if kwargs["responses"]:
             kwargs["response_class"] = fastapi.Response
 
-        model = cls.to_pydantic()
-        if model.__pydantic_fields__:
-            @no_type_check
-            @router.post(**kwargs)
-            def _(
-                request: fastapi.Request,
-                body: Annotated[model, fastapi.Body()],
-            ) -> object:
-                self = cls(run_mode="api")
-                self.fastapi_request = request
-                with self.from_pydantic(body):
-                    return self._fastapi_main()
-        else:
-            @router.get(**kwargs)
-            def _(request: fastapi.Request) -> object:
-                self = cls(run_mode="api")
-                self.fastapi_request = request
-                return self._fastapi_main()
-
+        router.add_api_route(**kwargs)
         if children := cls.children:
             if leaf:
                 message = (
@@ -509,8 +509,8 @@ class App(_pydantic.App):
                 )
                 raise gd.ApplicationBuilderError(message)
             for child in children:
-                router.include_router(child.to_router(_tracker=tracker))
-        cls.fastapi_post_init(router)
+                router_like.include_router(child.to_router(_tracker=tracker))
+        cls.fastapi_post_init(router_like)
 
 
 def get_lock() -> RLock:
@@ -563,12 +563,6 @@ def _panel() -> pn.viewable.Viewable:
     return _curdoc.get()
 
 
-def _serialize(pane: pn.viewable.Viewable) -> bytes:
-    with io.BytesIO() as f:
-        pane.save(f, resources=INLINE if pn.config.inline else CDN)  # pyright: ignore[reportUnknownMemberType]
-        return f.getvalue()
-
-
 def _setup_notifications(
     lf: logfire.Logfire | None,
 ) -> logfire.LogfireLoggingHandler | None:
@@ -598,7 +592,7 @@ async def _unexpected_receive() -> dict[str, Any]:  # ruff: ignore[unused-async]
 @functools.singledispatch
 async def _unknown_href(exc: Exception, send: starlette.types.Send) -> None:
     pane = _convert.gui_error_handler(exc)
-    body = _serialize(pane)
+    body = _convert.to_html(pane)
     await send({
         "type": "http.response.start",
         "status": 200,
@@ -615,8 +609,8 @@ async def _(
     exc: starlette.exceptions.HTTPException,
     send: starlette.types.Send,
 ) -> None:
-    pane = pn.pane.Alert(exc.detail, alert_type="danger", margin=5)
-    body = _serialize(pane)
+    pane = _convert.alert(exc.detail)
+    body = _convert.to_html(pane)
     headers = [(b"content-type", b"text/html"), _content_length_header(body)]
     if extra_headers := exc.headers:
         for name, value in extra_headers:
