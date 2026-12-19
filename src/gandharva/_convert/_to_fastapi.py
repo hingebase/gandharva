@@ -12,36 +12,78 @@
 # implied. See the License for the specific language governing
 # permissions and limitations under the License.
 
-__all__ = ["to_response", "to_response_model"]
+__all__ = ["APIRoute", "to_html", "to_response", "to_response_model"]
 
 import contextlib
 import functools
 import inspect
 import io
+import json
+import logging
 import pathlib
+import subprocess  # ruff: ignore[suspicious-subprocess-import]
+import sys
 import tempfile
-from typing import Any
+import warnings
+from collections.abc import AsyncIterator, Callable, Coroutine, Iterator
+from typing import Any, cast, override
 
-import fastapi
+import fastapi.encoders
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
+import hypothesis
+import hypothesis.strategies as st
+import hypothesis_jsonschema
 import matplotlib as mpl
 import matplotlib.figure as mfigure
 import matplotlib.pyplot as plt
 import panel as pn
 import pydantic
+import starlette.datastructures
+import starlette.exceptions
+from bokeh.resources import CDN, INLINE
 from matplotlib import animation
 from typing_extensions import TypeForm
 
-from gandharva import _utils
+from gandharva import _convert, _utils, exceptions, testing
 from gandharva._typing import Gandharva
 
+_AnyIterator = (AsyncIterator, Iterator)
+_Binary = bytes | memoryview
 _HoloVizTypes = pn.viewable.Viewable | hv.core.Dimensioned
+
+
+class APIRoute(fastapi.routing.APIRoute):
+    @override
+    def get_route_handler(self) -> Callable[
+        [fastapi.Request],
+        Coroutine[Any, Any, fastapi.Response],
+    ]:
+        try:
+            [media_type] = self.responses[200]["content"]
+        except KeyError:
+            media_type = "application/json"
+        wrapped = super().get_route_handler()
+
+        async def wrapper(request: fastapi.Request) -> fastapi.Response:
+            try:
+                return await wrapped(request)
+            except _utils.ReturnThePanelWrappedInThisError:
+                raise
+            except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
+                return _exception_handler(e, media_type, self.response_model)
+        return wrapper
+
+
+def to_html(pane: pn.viewable.Viewable) -> bytes:
+    with io.BytesIO() as f:
+        pane.save(f, resources=INLINE if pn.config.inline else CDN)  # pyright: ignore[reportUnknownMemberType]
+        return f.getvalue()
 
 
 @functools.singledispatch
 def to_response(value: object, app: Gandharva) -> object:
     del app
-    return {"code": 0, "message": "OK", "data": value}
+    return {"code": 0, "message": "OK", "data": value, "errors": []}
 
 
 def to_response_model(
@@ -52,9 +94,11 @@ def to_response_model(
     try:
         kwargs["response_model"] = pydantic.create_model(
             model_name,
+            __config__={"extra": "forbid"},
             code=int,
             message=str,
             data=data,
+            errors=list[Any],
         )
     except pydantic.PydanticSchemaGenerationError:
         pass
@@ -62,9 +106,11 @@ def to_response_model(
         return False
     kwargs["response_model"] = pydantic.create_model(
         model_name,
+        __config__={"extra": "forbid"},
         code=int,
         message=str,
         data=Any,
+        errors=list[Any],
     )
     ann = _utils.unwrap_annotation(data)
     return _to_responses(ann, kwargs["responses"])
@@ -140,3 +186,194 @@ def _(value: mfigure.Figure, app: Gandharva) -> fastapi.Response:
         f = stack.enter_context(io.BytesIO())
         value.savefig(f, format=fmt)  # pyright: ignore[reportUnknownMemberType]
         return fastapi.Response(f.getvalue(), media_type=media_type)
+
+
+def _example(response_model: type[pydantic.BaseModel]) -> pydantic.JsonValue:
+    # Bypass the model constructor which may have (nested) mandatory
+    # arguments
+    strategy = _hypothesis_strategy(response_model)
+    with warnings.catch_warnings(
+        action="ignore",
+        category=hypothesis.errors.NonInteractiveExampleWarning,
+    ):
+        try:
+            return strategy.example()
+        except hypothesis.errors.HypothesisException as e:
+            if not str(e).startswith("Using example() inside a "):
+                raise
+    if not testing.TESTING:
+        warnings.warn(
+            "The subprocess hack is only for pytest",
+            exceptions.InternalWarning,
+            stacklevel=2,
+        )
+    data = subprocess.check_output(
+        [
+            sys.executable,
+            "-W", "ignore",
+            "-c", (
+                "import json, sys, hypothesis_jsonschema;"
+                "json.dump("
+                    "hypothesis_jsonschema.from_schema(json.load(sys.stdin)).example(),"
+                    "sys.stdout,"
+                    "ensure_ascii=False,"
+                    "separators=(',', ':')"
+                ")"
+            ),
+        ],
+        stderr=subprocess.DEVNULL,
+        input=json.dumps(
+            response_model.model_json_schema(),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
+    return json.loads(data)
+
+
+@functools.singledispatch
+def _exception_handler(
+    exc: Exception,
+    media_type: str,
+    response_model: type[pydantic.BaseModel],
+) -> fastapi.Response:
+    if media_type == "text/html":
+        pane = _convert.gui_error_handler(exc)
+        return fastapi.responses.HTMLResponse(to_html(pane))
+    logger = logging.getLogger("gandharva")
+    logger.error("Application error", exc_info=exc)
+    if media_type == "application/json":
+        return _schema_conformable_json_response(response_model, exc)
+    return fastapi.Response(status_code=500)
+
+
+@_exception_handler.register
+def _(
+    exc: starlette.exceptions.HTTPException,
+    media_type: str,
+    response_model: type[pydantic.BaseModel],
+) -> fastapi.Response:
+    headers = starlette.datastructures.MutableHeaders(exc.headers)
+    for key in (
+        "Content-Encoding",
+        "Content-Length",
+        "Content-Type",
+        "Transfer-Encoding",
+    ):
+        del headers[key]
+    match media_type:
+        case "application/json":
+            return _schema_conformable_json_response(
+                response_model,
+                exc,
+                headers,
+            )
+        case "text/html":
+            content = to_html(_convert.gui_error_handler(exc))
+            return fastapi.responses.HTMLResponse(content, headers=headers)
+        case _:
+            return fastapi.Response(b"", max(exc.status_code, 400), headers)
+
+
+@_exception_handler.register
+def _(
+    exc: fastapi.exceptions.RequestValidationError,
+    media_type: str,
+    response_model: type[pydantic.BaseModel],
+) -> fastapi.Response:
+    match media_type:
+        case "application/json":
+            return _schema_conformable_json_response(response_model, exc)
+        case "text/html":
+            pane = _convert.gui_error_handler(exc)
+            return fastapi.responses.HTMLResponse(to_html(pane))
+        case _:
+            return fastapi.Response(status_code=422)
+
+
+@functools.lru_cache
+def _hypothesis_strategy(
+    model: type[pydantic.BaseModel],
+) -> st.SearchStrategy[pydantic.JsonValue]:
+    return hypothesis_jsonschema.from_schema(model.model_json_schema())  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+
+def _schema_conformable_json_response(
+    response_model: type[pydantic.BaseModel],
+    exc: Exception,
+    headers: starlette.datastructures.Headers | None = None,
+) -> fastapi.responses.JSONResponse:
+    content = _to_json(exc, {id(exc)})
+    content["code"] = 1
+    content.setdefault("errors", [])
+    try:
+        example = _example(response_model)
+    except Exception:
+        logger = logging.getLogger("gandharva")
+        logger.exception("Response creation error")
+    else:
+        match example:
+            case {"data": data}:
+                content["data"] = data
+            case _:
+                _utils.unreachable()
+    return fastapi.responses.JSONResponse(content, headers=headers)
+
+
+@functools.singledispatch
+def _to_json(exc: Exception, _seen: set[int]) -> dict[str, pydantic.JsonValue]:
+    return {"message": str(exc)}
+
+
+@_to_json.register
+def _(exc: ExceptionGroup, _seen: set[int]) -> dict[str, pydantic.JsonValue]:
+    errors: list[pydantic.JsonValue] = []
+    for child in exc.exceptions:
+        ptr = id(child)
+        if ptr in _seen:
+            error = "..."
+        else:
+            _seen.add(ptr)
+            error = _to_json(child, _seen)
+        errors.append(error)
+    return {"message": exc.message, "errors": errors}
+
+
+@_to_json.register
+def _(
+    exc: starlette.exceptions.HTTPException,
+    _seen: set[int],
+) -> dict[str, pydantic.JsonValue]:
+    match cast("pydantic.JsonValue", exc.detail):
+        case None:
+            return {"message": "Error"}
+        case str() as message:
+            return {"message": message}
+        case list() as errors:
+            return {"message": "Error", "errors": errors}
+        case error:
+            match error:
+                case {"message": str() as message}:
+                    error = {k: v for k, v in error.items() if k != "message"}
+                case _:
+                    message = "Error"
+            match error:
+                case {"errors": list() as errors}:
+                    pass
+                case _:
+                    errors: list[pydantic.JsonValue] = [error]
+            return {"message": message, "errors": errors}
+
+
+@_to_json.register
+def _(
+    exc: fastapi.exceptions.RequestValidationError | pydantic.ValidationError,
+    _seen: set[int],
+) -> dict[str, pydantic.JsonValue]:
+    errors = exc.errors()
+    n = len(errors)
+    return {
+        "message": f"{n} validation error{'s' if n != 1 else ''}",
+        "errors": fastapi.encoders.jsonable_encoder(errors),
+    }
