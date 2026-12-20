@@ -34,6 +34,7 @@ import pandas as pd
 import panel as pn
 import pydantic
 import starlette.exceptions
+from holoviews.core.options import AbbreviatedException  # pyright: ignore[reportMissingTypeStubs]
 from matplotlib import animation
 from panel.pane import HTML, DataFrame
 from panel.ui import Alert
@@ -97,6 +98,11 @@ def _(exc: fastapi.exceptions.RequestValidationError) -> Alert:
 def _(exc: pydantic.ValidationError) -> Alert:
     title, content = str(exc).split("\n", 1)
     return alert(HTML(_html_escape(content)), title=title)
+
+
+@gui_error_handler.register
+def _(exc: AbbreviatedException) -> Alert:
+    return gui_error_handler(exc.value)
 
 
 @gui_error_handler.register

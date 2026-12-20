@@ -144,7 +144,10 @@ class App(_pydantic.App):
         )
         contextbar = pn.rx([])
         contextbar_open = pn.rx(obj=False)
+
+        # This is also used in `gd._runner._reset_contextbar`
         args = (model, widgets, contextbar, contextbar_open)
+
         kwargs = dict(
             cls.panel_page_params(),
             contextbar=contextbar,
