@@ -58,12 +58,8 @@ def alert(obj: object, *, title: str | None = None) -> Alert:
     )
 
 
-def gui_error_handler(exc: Exception) -> Alert:
-    return _gui_error_handler_impl(exc, {id(exc)})
-
-
 @functools.singledispatch
-def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> Alert:
+def gui_error_handler(exc: Exception) -> Alert:
     exc_type = type(exc)
     exc_traceback = exc.__traceback__
     te = traceback.TracebackException(
@@ -73,56 +69,43 @@ def _gui_error_handler_impl(exc: Exception, _seen: set[int]) -> Alert:
         compact=True,
     )
     te.exceptions = None
-    te.stack.__class__ = _StackSummary
+    _discard_carets(te)
     pane = alert(
         HTML(_html_escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
         title=exc_type.__name__ if exc_traceback else None,
     )
     if isinstance(exc, ExceptionGroup):
-        for child in cast("ExceptionGroup", exc).exceptions:
-            ptr = id(child)
-            if ptr in _seen:
-                child_pane = alert("...")
-            else:
-                _seen.add(ptr)
-                child_pane = _gui_error_handler_impl(child, _seen)
-            pane.append(child_pane)
+        pane += map(gui_error_handler, cast("ExceptionGroup", exc).exceptions)
     return pane
 
 
-@_gui_error_handler_impl.register
-def _(exc: starlette.exceptions.HTTPException, _seen: set[int]) -> Alert:
+@gui_error_handler.register
+def _(exc: starlette.exceptions.HTTPException) -> Alert:
     content = cast("object", exc.detail)
     if not isinstance(content, str):
         content = json.dumps(content, ensure_ascii=False, indent=2)
     return alert(HTML(_html_escape(content)))
 
 
-@_gui_error_handler_impl.register
-def _(
-    exc: fastapi.exceptions.RequestValidationError,
-    _seen: set[int],
-) -> Alert:
+@gui_error_handler.register
+def _(exc: fastapi.exceptions.RequestValidationError) -> Alert:
     title, content = str(exc).split(":\n", 1)
     return alert(HTML(_html_escape(content)), title=title)
 
 
-@_gui_error_handler_impl.register
-def _(exc: pydantic.ValidationError, _seen: set[int]) -> Alert:
+@gui_error_handler.register
+def _(exc: pydantic.ValidationError) -> Alert:
     title, content = str(exc).split("\n", 1)
     return alert(HTML(_html_escape(content)), title=title)
 
 
-@_gui_error_handler_impl.register
-def _(exc: _utils.AbortedError, _seen: set[int]) -> Alert:
+@gui_error_handler.register
+def _(exc: _utils.AbortedError) -> Alert:
     return alert(HTML(_html_escape(str(exc))))
 
 
-@_gui_error_handler_impl.register(_utils.ReturnThePanelWrappedInThisError)
-def _(
-    exc: _utils.ReturnThePanelWrappedInThisError[Alert],
-    _seen: set[int],
-) -> Alert:
+@gui_error_handler.register(_utils.ReturnThePanelWrappedInThisError)
+def _(exc: _utils.ReturnThePanelWrappedInThisError[Alert]) -> Alert:
     return exc.obj
 
 
@@ -255,6 +238,17 @@ class _StackSummary(traceback.StackSummary):
         ) -> str:
             frame_summary.colno = frame_summary.end_colno = None
             return super().format_frame_summary(frame_summary)
+
+
+def _discard_carets(te: traceback.TracebackException) -> None:
+    te.stack.__class__ = _StackSummary
+    if cause := te.__cause__:
+        _discard_carets(cause)
+    if context := te.__context__:
+        _discard_carets(context)
+    if exceptions := te.exceptions:
+        for exc in exceptions:
+            _discard_carets(exc)
 
 
 def _escape_spaces(m: re.Match[str]) -> str:

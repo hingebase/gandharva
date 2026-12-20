@@ -319,7 +319,7 @@ def _schema_conformable_json_response(
     exc: Exception,
     headers: starlette.datastructures.Headers | None = None,
 ) -> fastapi.responses.JSONResponse:
-    content = _to_json(exc, {id(exc)})
+    content = _to_json(exc)
     content.setdefault("code", 1)
     content.setdefault("errors", [])
     try:
@@ -337,28 +337,21 @@ def _schema_conformable_json_response(
 
 
 @functools.singledispatch
-def _to_json(exc: Exception, _seen: set[int]) -> dict[str, pydantic.JsonValue]:
+def _to_json(exc: Exception) -> dict[str, pydantic.JsonValue]:
     return {"message": str(exc)}
 
 
 @_to_json.register
-def _(exc: ExceptionGroup, _seen: set[int]) -> dict[str, pydantic.JsonValue]:
-    errors: list[pydantic.JsonValue] = []
-    for child in exc.exceptions:
-        ptr = id(child)
-        if ptr in _seen:
-            error = "..."
-        else:
-            _seen.add(ptr)
-            error = _to_json(child, _seen)
-        errors.append(error)
-    return {"message": exc.message, "errors": errors}
+def _(exc: ExceptionGroup) -> dict[str, pydantic.JsonValue]:
+    return {
+        "message": exc.message,
+        "errors": [_to_json(child) for child in exc.exceptions],
+    }
 
 
 @_to_json.register
 def _(
     exc: starlette.exceptions.HTTPException,
-    _seen: set[int],
 ) -> dict[str, pydantic.JsonValue]:
     match cast("pydantic.JsonValue", exc.detail):
         case None:
@@ -384,7 +377,6 @@ def _(
 @_to_json.register
 def _(
     exc: fastapi.exceptions.RequestValidationError | pydantic.ValidationError,
-    _seen: set[int],
 ) -> dict[str, pydantic.JsonValue]:
     errors = exc.errors()
     n = len(errors)
@@ -395,8 +387,5 @@ def _(
 
 
 @_to_json.register
-def _(
-    exc: _utils.AbortedError,
-    _seen: set[int],
-) -> dict[str, pydantic.JsonValue]:
+def _(exc: _utils.AbortedError) -> dict[str, pydantic.JsonValue]:
     return {"message": str(exc), "code": exc.api_code}
