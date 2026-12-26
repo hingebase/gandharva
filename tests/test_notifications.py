@@ -20,6 +20,7 @@ import email.message
 import io
 import logging
 import os
+import pathlib
 import threading
 import time
 import types
@@ -76,6 +77,11 @@ def test_notifications_api(
     monkeypatch.setenv(
         "OTEL_EXPORTER_OTLP_ENDPOINT",
         f"http://localhost:{server_port}",
+    )
+    monkeypatch.setattr(
+        forwarding.OTLPForwardingManager,
+        "has_destinations",
+        _has_destinations,
     )
     monkeypatch.setattr(forwarding.OTLPForwardingManager, "submit", _submit)
     collector = fastapi.FastAPI()
@@ -188,8 +194,9 @@ def _check_content(body: bytes) -> None:
         assert logging_span.parent_span_id == fastapi_span.span_id
         assert logging_span.trace_id == fastapi_span.trace_id
         attrs = {x.key: x.value for x in logging_span.attributes}
+        code_filepath = pathlib.Path(attrs["code.filepath"].string_value)
+        assert code_filepath.samefile(__file__)
         for name, expected in [
-            ("code.filepath", __file__),
             ("logfire.logger_name", "_gandharva"),
             ("logfire.span_type", "log"),
         ]:
@@ -245,6 +252,11 @@ def _daemon_server(app: fastapi.FastAPI, port: int) -> Generator[None]:
         thread.join(timeout=60)
         if thread.is_alive():
             pytest.exit("Server shutdown timeout", returncode=1)
+
+
+def _has_destinations(self: forwarding.OTLPForwardingManager) -> bool:
+    del self
+    return True
 
 
 def _raise_runtime_error() -> NoReturn:
