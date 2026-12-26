@@ -46,7 +46,6 @@ from gandharva._typing import Gandharva
 from . import _common
 
 _ANSI_ESCAPE = re.compile(r"\033\[[0-9;]*m")  # Taken from pn.io.handlers
-_SPACES = re.compile(r"  +")
 
 
 def alert(obj: object, *, title: str | None = None) -> Alert:
@@ -55,6 +54,7 @@ def alert(obj: object, *, title: str | None = None) -> Alert:
         margin=5,
         severity="error",
         sizing_mode="stretch_width",
+        sx={"white-space": "pre-wrap"},
         title=title,
     )
 
@@ -72,7 +72,7 @@ def gui_error_handler(exc: Exception) -> Alert:
     te.exceptions = None
     _discard_carets(te)
     pane = alert(
-        HTML(_html_escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
+        HTML(html.escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
         title=exc_type.__name__ if exc_traceback else None,
     )
     if isinstance(exc, ExceptionGroup):
@@ -85,19 +85,19 @@ def _(exc: starlette.exceptions.HTTPException) -> Alert:
     content = cast("object", exc.detail)
     if not isinstance(content, str):
         content = json.dumps(content, ensure_ascii=False, indent=2)
-    return alert(HTML(_html_escape(content)))
+    return alert(HTML(html.escape(content)))
 
 
 @gui_error_handler.register
 def _(exc: fastapi.exceptions.RequestValidationError) -> Alert:
     title, content = str(exc).split(":\n", 1)
-    return alert(HTML(_html_escape(content)), title=title)
+    return alert(HTML(html.escape(content)), title=title)
 
 
 @gui_error_handler.register
 def _(exc: pydantic.ValidationError) -> Alert:
     title, content = str(exc).split("\n", 1)
-    return alert(HTML(_html_escape(content)), title=title)
+    return alert(HTML(html.escape(content)), title=title)
 
 
 @gui_error_handler.register
@@ -107,7 +107,7 @@ def _(exc: AbbreviatedException) -> Alert:
 
 @gui_error_handler.register
 def _(exc: _utils.AbortedError) -> Alert:
-    return alert(HTML(_html_escape(str(exc))))
+    return alert(HTML(html.escape(str(exc))))
 
 
 @gui_error_handler.register(_utils.ReturnThePanelWrappedInThisError)
@@ -203,7 +203,7 @@ class _RichDisplay(_common.RichDisplay[HTML, DataFrame]):
 
     @override
     def text(self, data: str) -> HTML:
-        kwargs = dict(self.app.panel_html_params(), object=_html_escape(data))
+        kwargs = dict(self.app.panel_html_params(), object=html.escape(data))
         return HTML(**kwargs)
 
     @override
@@ -255,12 +255,3 @@ def _discard_carets(te: traceback.TracebackException) -> None:
     if exceptions := te.exceptions:
         for exc in exceptions:
             _discard_carets(exc)
-
-
-def _escape_spaces(m: re.Match[str]) -> str:
-    return "&nbsp;" * len(m.group(0))
-
-
-def _html_escape(text: str) -> str:
-    # Preserve single spaces since `&nbsp;` prevents line wrapping
-    return _SPACES.sub(_escape_spaces, html.escape(text)).replace("\n", "<br>")
