@@ -21,6 +21,7 @@ import copy
 import dataclasses
 import functools
 import http
+import importlib.metadata
 import logging
 import os
 import types
@@ -51,7 +52,7 @@ import anyio.to_thread
 import bs4
 import fastapi.middleware.cors
 import kiss_headers
-import logfire
+import logfire.types
 import matplotlib as mpl
 import panel as pn
 import starlette.exceptions
@@ -60,6 +61,7 @@ from anyio.from_thread import threadlocals  # pyright: ignore[reportPrivateImpor
 from bokeh.server.request import ServerRequest
 from distributed.scheduler import RLock  # pyright: ignore[reportPrivateImportUsage]
 from holoviews.core.options import AbbreviatedException  # pyright: ignore[reportMissingTypeStubs]
+from opentelemetry.trace import Span
 from panel.io import application, asgi
 from pydantic_core import Url
 
@@ -67,6 +69,8 @@ import gandharva as gd
 from gandharva import _convert, _utils, testing
 
 from . import _base, _pydantic
+
+__version__ = importlib.metadata.version("gandharva")
 
 
 class _PanelASGI(asgi.PanelASGI):
@@ -336,6 +340,7 @@ class App(_pydantic.App):
     def fastapi_telemetry_params(
         cls,
         meta: Message,
+        exception_callback: logfire.types.ExceptionCallback,
     ) -> gd.typing.LogfireConfiguration | None:
         for name in os.environ:
             if name.startswith("FASTAPI_OTEL_"):
@@ -345,6 +350,9 @@ class App(_pydantic.App):
         else:
             return None
         kwargs: gd.typing.LogfireConfiguration = {
+            "advanced": logfire.AdvancedOptions(
+                exception_callback=exception_callback,
+            ),
             "console": False,
             "metrics": logfire.MetricsOptions(collect_in_spans=True),
             "min_level": 1,
@@ -431,7 +439,10 @@ class App(_pydantic.App):
                 allow_origins=allow_origins,
                 allow_methods=allow_methods,
             )
-        kwargs = cls.fastapi_telemetry_params(meta)
+        kwargs = cls.fastapi_telemetry_params(
+            meta,
+            _convert.logfire_error_handler,
+        )
         if kwargs is None:
             lf = None
         else:
@@ -452,7 +463,7 @@ class App(_pydantic.App):
                 body: Annotated[model, fastapi.Body()],
             ) -> object:
                 self = cls(run_mode="api")
-                self.fastapi_request = request
+                self._fastapi_set_request(request)
                 with self.from_pydantic(body), self.auto_plotting_backend():
                     result = self.main()
                     return _convert.to_response(result, self)
@@ -461,7 +472,7 @@ class App(_pydantic.App):
 
             def endpoint(request: fastapi.Request) -> object:
                 self = cls(run_mode="api")
-                self.fastapi_request = request
+                self._fastapi_set_request(request)
                 with self.auto_plotting_backend():
                     result = self.main()
                     return _convert.to_response(result, self)
@@ -516,6 +527,14 @@ class App(_pydantic.App):
             for child in children:
                 router_like.include_router(child.to_router(_tracker=tracker))
         cls.fastapi_post_init(router_like)
+
+    def _fastapi_set_request(self, request: fastapi.Request) -> None:
+        self.fastapi_request = request
+        match request.scope:
+            case {"logfire.span": Span() as span} if span.is_recording():
+                span.set_attribute("gandharva.version", __version__)
+            case _:
+                pass
 
 
 def get_lock() -> RLock:

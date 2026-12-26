@@ -28,7 +28,7 @@ from collections.abc import Generator
 from typing import TYPE_CHECKING, NoReturn, override
 
 import fastapi.testclient
-import logfire
+import logfire.types
 import pydantic_settings
 import pytest
 import uvicorn
@@ -150,8 +150,9 @@ class _RichNotifications(gd.Gandharva):
     def fastapi_telemetry_params(
         cls,
         meta: email.message.Message,
+        exception_callback: logfire.types.ExceptionCallback,
     ) -> gd.typing.LogfireConfiguration | None:
-        kwargs = super().fastapi_telemetry_params(meta)
+        kwargs = super().fastapi_telemetry_params(meta, exception_callback)
         assert kwargs
         kwargs["local"] = True
         return kwargs

@@ -17,6 +17,7 @@ __all__ = [
     "alert",
     "from_pydantic_field",
     "gui_error_handler",
+    "logfire_error_handler",
     "reset_contextbar",
     "to_cli",
     "to_html",
@@ -28,6 +29,12 @@ __all__ = [
 
 from ._from_pydantic import from_pydantic_field
 from ._to_cli import to_cli
-from ._to_fastapi import APIRoute, to_html, to_response, to_response_model
+from ._to_fastapi import (
+    APIRoute,
+    logfire_error_handler,
+    to_html,
+    to_response,
+    to_response_model,
+)
 from ._to_panel import alert, gui_error_handler, reset_contextbar, to_panel
 from ._to_pydantic import to_pydantic_field

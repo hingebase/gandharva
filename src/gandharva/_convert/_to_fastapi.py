@@ -12,10 +12,17 @@
 # implied. See the License for the specific language governing
 # permissions and limitations under the License.
 
-__all__ = ["APIRoute", "to_html", "to_response", "to_response_model"]
+__all__ = [
+    "APIRoute",
+    "logfire_error_handler",
+    "to_html",
+    "to_response",
+    "to_response_model",
+]
 
 import contextlib
 import functools
+import http.client
 import inspect
 import io
 import json
@@ -36,11 +43,13 @@ import hypothesis_jsonschema
 import matplotlib as mpl
 import matplotlib.figure as mfigure
 import matplotlib.pyplot as plt
+import opentelemetry.trace
 import panel as pn
 import pydantic
 import starlette.datastructures
 import starlette.exceptions
 from bokeh.resources import CDN, INLINE
+from logfire.types import ExceptionCallbackHelper
 from matplotlib import animation
 from typing_extensions import TypeForm
 
@@ -81,6 +90,15 @@ class APIRoute(fastapi.routing.APIRoute):
             except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
                 return _exception_handler(e, media_type, self.response_model)
         return wrapper
+
+
+def logfire_error_handler(helper: ExceptionCallbackHelper) -> None:
+    if (
+        "gandharva.version" in helper.span.attributes
+        and helper.event_attributes.get("recorded_by_logfire_fastapi")
+        and isinstance(helper.exception, Exception)
+    ):
+        helper.no_record_exception()
 
 
 def to_html(pane: pn.viewable.Viewable) -> bytes:
@@ -199,6 +217,17 @@ class __Response(pydantic.BaseModel):
     errors: _Errors
 
 
+def _encode_errors(content: dict[str, pydantic.JsonValue]) -> str:
+    if errors := content.get("errors"):
+        return json.dumps(
+            errors,
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":"),
+        )
+    return "[]"
+
+
 def _example(response_model: type[pydantic.BaseModel]) -> pydantic.JsonValue:
     # Bypass the model constructor which may have (nested) mandatory
     # arguments
@@ -254,12 +283,16 @@ def _exception_handler(
         return fastapi.responses.HTMLResponse(to_html(pane))
     if isinstance(exc, _utils.AbortedError):
         status_code = 400
+    elif isinstance(exc, fastapi.exceptions.RequestValidationError):
+        status_code = 422
     else:
         status_code = 500
         logger = logging.getLogger("gandharva")
         logger.error("Application error", exc_info=exc)
     if media_type == "application/json":
         return _schema_conformable_json_response(response_model, exc)
+    if http.HTTPStatus(status_code).is_client_error:
+        _to_logfire(exc)
     return fastapi.Response(status_code=status_code)
 
 
@@ -288,23 +321,13 @@ def _(
             content = to_html(_convert.gui_error_handler(exc))
             return fastapi.responses.HTMLResponse(content, headers=headers)
         case _:
-            return fastapi.Response(b"", max(exc.status_code, 400), headers)
-
-
-@_exception_handler.register
-def _(
-    exc: fastapi.exceptions.RequestValidationError,
-    media_type: str,
-    response_model: type[pydantic.BaseModel],
-) -> fastapi.Response:
-    match media_type:
-        case "application/json":
-            return _schema_conformable_json_response(response_model, exc)
-        case "text/html":
-            pane = _convert.gui_error_handler(exc)
-            return fastapi.responses.HTMLResponse(to_html(pane))
-        case _:
-            return fastapi.Response(status_code=422)
+            status_code = exc.status_code
+            if (
+                status_code < http.HTTPStatus.INTERNAL_SERVER_ERROR
+                and exc.detail != http.client.responses.get(status_code, "")
+            ):
+                _to_logfire(exc)
+            return fastapi.Response(b"", max(status_code, 400), headers)
 
 
 @functools.lru_cache
@@ -334,6 +357,23 @@ def _schema_conformable_json_response(
             case _:
                 _utils.unreachable()
     return fastapi.responses.JSONResponse(content, headers=headers)
+
+
+def _to_logfire(exc: Exception) -> None:
+    try:
+        span = opentelemetry.trace.get_current_span()
+        if span.is_recording():
+            content = _to_json(exc)
+            span.set_status(
+                opentelemetry.trace.Status(
+                    status_code=opentelemetry.trace.StatusCode.ERROR,
+                    description=cast("str", content["message"]),
+                ),
+            )
+            span.set_attribute("gandharva.errors", _encode_errors(content))
+    except Exception:  # Unlikely
+        logger = logging.getLogger("gandharva")
+        logger.exception("Telemetry error")
 
 
 @functools.singledispatch
