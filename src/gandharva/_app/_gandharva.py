@@ -21,7 +21,6 @@ import functools
 import getpass
 import inspect
 import ipaddress
-import logging
 import pathlib
 import sys
 from collections.abc import Callable, Coroutine, Generator
@@ -40,7 +39,7 @@ from typing_extensions import disjoint_base
 from upath import UPath
 
 import gandharva as gd
-from gandharva import _utils, testing
+from gandharva import _convert, _utils, testing
 
 from . import _base, _fastapi, _panel
 
@@ -147,15 +146,10 @@ class Gandharva(_fastapi.App, _panel.App):
     ) -> mfigure.Figure | animation.FuncAnimation:
         html = self.run_mode == "gui"
         if info := _utils.undisplayable_info(plot, html=html):
-            match self.run_mode:
-                case "api":
-                    logging.getLogger("gandharva").error(info)
-                    raise fastapi.HTTPException(500)  # TODO(): #19
-                case "cli":
-                    raise TypeError(info)
-                case "gui":
-                    pane = pn.pane.Alert(info, alert_type="danger", margin=5)
-                    raise _utils.ReturnThePanelWrappedInThisError(pane)
+            if html:
+                pane = _convert.alert(pn.pane.HTML(info), title="TypeError")
+                raise _utils.ReturnThePanelWrappedInThisError(pane)
+            raise TypeError(info)
         return hv.render(plot, backend="matplotlib", dpi=0, fps=fps)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
 
     def to_netcdf(

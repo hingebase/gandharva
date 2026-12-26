@@ -31,3 +31,10 @@ class ApplicationBuilderError(Error):
 
 class ApplicationRegisterError(Error):
     """Fail to register a sub-application."""
+
+
+class InternalWarning(RuntimeWarning, Error):  # ruff: ignore[exception-class-without-error-suffix]
+    """Potential bug in Gandharva or its dependencies.
+
+    This exception is not exposed in the main `gd` namespace.
+    """

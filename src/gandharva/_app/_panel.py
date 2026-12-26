@@ -144,7 +144,10 @@ class App(_pydantic.App):
         )
         contextbar = pn.rx([])
         contextbar_open = pn.rx(obj=False)
+
+        # This is also used in `gd._runner._reset_contextbar`
         args = (model, widgets, contextbar, contextbar_open)
+
         kwargs = dict(
             cls.panel_page_params(),
             contextbar=contextbar,
@@ -190,23 +193,7 @@ class App(_pydantic.App):
                 object=cls.app_description(),
             )
             return pn.pane.Markdown(**kwargs)
-        obj = {k: v.value for k, v in widgets}
-        try:
-            data = model.model_validate(obj)
-        except pydantic.ValidationError as e:
-            result = [
-                {
-                    "type": detail["type"],
-                    "loc": ".".join(map(str, detail["loc"])),
-                    "msg": detail["msg"],
-                }
-                for detail in e.errors(
-                    include_url=False,
-                    include_context=False,
-                    include_input=False,
-                )
-            ]
-            return _convert.to_panel(result, cls, *args)
+        data = model.model_validate({k: v.value for k, v in widgets})
         self = cls(run_mode="gui")
         self.panel_event_loop = loop
         if curdoc := pn.state.curdoc:

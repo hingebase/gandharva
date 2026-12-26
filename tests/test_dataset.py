@@ -18,6 +18,7 @@ import asyncio
 import contextlib
 import functools
 import http.server
+import logging
 import pathlib
 import tempfile
 import threading
@@ -39,17 +40,23 @@ from fastapi.testclient import TestClient
 import gandharva as gd
 
 
-def test_default_protection() -> None:
+def test_default_protection(caplog: pytest.LogCaptureFixture) -> None:
     """Remote clients should not be able to request local datasets."""
-    with (
-        TestClient(_ComplexReader()) as client,
-        pytest.raises(ValueError, match="Invalid protocol"),
-    ):
-        client.post(
+    with TestClient(_ComplexReader()) as client:
+        response = client.post(
             "/",
             # Any local path is fine even if not existing
             json={"data": tempfile.gettempdir()},
         )
+    response.raise_for_status()
+    assert response.json() == {
+        "code": 1,
+        "message": "Invalid protocol: ''",
+        "data": None,
+        "errors": [],
+    }
+    expected = ("gandharva", logging.ERROR, "Application error")
+    assert expected in caplog.record_tuples
 
 
 def test_lazy_loading_nc(server_port: int, tmp_path: pathlib.Path) -> None:

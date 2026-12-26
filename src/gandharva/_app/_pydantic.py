@@ -28,6 +28,7 @@ from typing import (
     Annotated,
     Any,
     ClassVar,
+    NoReturn,
     Unpack,
     cast,
     get_origin,
@@ -83,6 +84,15 @@ class App(_base.App):
         cli_implicit_flags=True,
         cli_kebab_case=True,
     )
+
+    def abort(self, message: str, *, api_code: int = 1) -> NoReturn:
+        if not message or message.isspace():
+            message = "Aborted"
+        if self.run_mode == "cli":
+            text = Text.styled(message, "logging.level.error")
+            rich.print(text)
+            sys.exit(1)
+        raise _utils.AbortedError(message, api_code)
 
     @classmethod
     def cli_config_files(cls, settings_cls: type[BaseSettings]) -> Sequence[
