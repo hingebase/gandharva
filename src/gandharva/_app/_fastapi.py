@@ -17,6 +17,7 @@ __all__ = ["App", "get_lock"]
 import asyncio
 import contextlib
 import contextvars
+import copy
 import dataclasses
 import functools
 import http
@@ -58,6 +59,7 @@ import starlette.types
 from anyio.from_thread import threadlocals  # pyright: ignore[reportPrivateImportUsage]
 from bokeh.server.request import ServerRequest
 from distributed.scheduler import RLock  # pyright: ignore[reportPrivateImportUsage]
+from holoviews.core.options import AbbreviatedException  # pyright: ignore[reportMissingTypeStubs]
 from panel.io import application, asgi
 from pydantic_core import Url
 
@@ -74,6 +76,8 @@ class _PanelASGI(asgi.PanelASGI):
         app: fastapi.FastAPI,  # Store a reference once we need it
         lf: logfire.Logfire | None = None,
     ) -> AsyncGenerator[None]:
+        logger = logging.getLogger("panel.io.handlers")
+        logger.addFilter(_unwrap_abbreviated_exception)
         async with _lifespan(app, lf):
             await self._ensure_started()
             try:
@@ -623,6 +627,18 @@ async def _(
         "headers": headers,
     })
     await send({"type": "http.response.body", "body": body})
+
+
+def _unwrap_abbreviated_exception(
+    record: logging.LogRecord,
+) -> bool | logging.LogRecord:
+    match record.exc_info:
+        case _, AbbreviatedException(value=Exception() as e), _:
+            record = copy.copy(record)
+            record.exc_info = type(e), e, e.__traceback__
+            return record
+        case _:
+            return True
 
 
 _curdoc = contextvars.ContextVar[pn.viewable.Viewable]("_curdoc")
