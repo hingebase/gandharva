@@ -15,8 +15,8 @@ preview = ["pixi-build"]
 requires-pixi = ">=0.85.0"
 
 [workspace.dependencies]
-ruff = ">=0.17.7"
-tombi = ">=1.12.0"
+ruff = ">=0.17.8"
+tombi = ">=1.12.6"
 uv = ">=0.14.0"
 
 [package]
@@ -136,8 +136,8 @@ ruff = { workspace = true }
 tombi = { workspace = true }
 
 [feature.py312.target.osx-64.dependencies]
-ruff = { version = ">=0.17.7", channel = "https://prefix.dev/github-releases" }
-tombi = { version = ">=1.12.0", channel = "https://prefix.dev/github-releases" }
+ruff = { version = ">=0.17.8", channel = "https://prefix.dev/github-releases" }
+tombi = { version = ">=1.12.3", channel = "https://prefix.dev/github-releases" }
 
 [feature.py312.target.osx-arm64.dependencies]
 ruff = { workspace = true }
