@@ -127,6 +127,7 @@ def test_embeddable_html_api(subtests: pytest.Subtests) -> None:
                 "code": 0,
                 "message": "OK",
                 "data": "Hello world!",
+                "errors": [],
             }
 
         with subtests.test("DynamicMap + Forwarded"):

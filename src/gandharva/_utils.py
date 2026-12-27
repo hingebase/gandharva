@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 
 __all__ = [
+    "AbortedError",
     "ReturnThePanelWrappedInThisError",
     "is_success",
     "undisplayable_info",
@@ -21,7 +22,7 @@ __all__ = [
 ]
 
 import dataclasses
-from typing import Any, ForwardRef, Generic, NoReturn, cast
+from typing import Any, ForwardRef, Generic, NoReturn, cast, override
 
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
 import panel as pn
@@ -31,6 +32,13 @@ from typing_extensions import TypeForm, TypeVar, evaluate_forward_ref
 from typing_inspection import introspection, typing_objects
 
 _T = TypeVar("_T", bound=pn.viewable.Viewable, default=pn.viewable.Viewable)
+
+
+class AbortedError(Exception):
+    @override
+    def __init__(self, message: str, api_code: int) -> None:
+        super().__init__(message)
+        self.api_code = api_code
 
 
 @dataclasses.dataclass

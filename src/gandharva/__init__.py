@@ -24,6 +24,7 @@ __all__ = [
     "Error",
     "Field",
     "Gandharva",
+    "gui_error_handler",
     "run",
 ]
 
@@ -33,7 +34,7 @@ from pydantic import Field
 
 from . import typing as typing
 from ._app import Gandharva
-from ._runner import run
+from ._runner import gui_error_handler, run
 from .exceptions import (
     ApplicationBuilderError,
     ApplicationRegisterError,

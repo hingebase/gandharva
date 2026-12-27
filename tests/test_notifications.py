@@ -14,25 +14,18 @@
 
 """Test notifications."""
 
-import asyncio
 import contextlib
 import email.message
 import io
 import logging
-import os
 import pathlib
-import threading
-import time
 import types
-from collections.abc import Generator
 from typing import TYPE_CHECKING, NoReturn, override
 
 import fastapi.testclient
-import logfire
+import logfire.types
 import pydantic_settings
 import pytest
-import uvicorn
-from logfire._internal import forwarding  # ruff: ignore[import-private-name]
 from opentelemetry.proto.trace.v1.trace_pb2 import TracesData
 
 import gandharva as gd
@@ -67,43 +60,16 @@ _check_logging_state = _CheckLoggingState()
 
 @_check_logging_state
 def test_notifications_api(
-    monkeypatch: pytest.MonkeyPatch,
-    server_port: int,
+    otel_collector: contextlib.AbstractContextManager[list[bytes]],
 ) -> None:
     """Test notifications in API mode."""
-    for name in list(os.environ):
-        if name.startswith(("OTEL_", "FASTAPI_OTEL_", "LOGFIRE_")):
-            monkeypatch.delenv(name)
-    monkeypatch.setenv(
-        "OTEL_EXPORTER_OTLP_ENDPOINT",
-        f"http://localhost:{server_port}",
-    )
-    monkeypatch.setattr(
-        forwarding.OTLPForwardingManager,
-        "has_destinations",
-        _has_destinations,
-    )
-    monkeypatch.setattr(forwarding.OTLPForwardingManager, "submit", _submit)
-    collector = fastapi.FastAPI()
-
-    @collector.post("/{path:path}")
-    async def _(path: str, request: fastapi.Request) -> fastapi.Response:
-        if path == "v1/traces":
-            requests.append(await request.body())
-        return await lf.forward_export_request_starlette(request)
-
-    requests: list[bytes] = []
     _logger.setLevel(logging.WARNING)
-    try:
-        with (
-            _daemon_server(collector, server_port),
-            fastapi.testclient.TestClient(_RichNotifications()) as client,
-        ):
-            lf = logfire.configure(local=True, send_to_logfire=False)
-            client.get("/").raise_for_status()
-            assert not requests  # Telemetry doesn't block the application
-    finally:
-        _logger.setLevel(logging.NOTSET)
+    with (
+        otel_collector as requests,
+        fastapi.testclient.TestClient(_RichNotifications()) as client,
+    ):
+        client.get("/").raise_for_status()
+        assert not requests  # Telemetry doesn't block the application
     [body] = requests
     _check_content(body)
 
@@ -150,8 +116,9 @@ class _RichNotifications(gd.Gandharva):
     def fastapi_telemetry_params(
         cls,
         meta: email.message.Message,
+        exception_callback: logfire.types.ExceptionCallback,
     ) -> gd.typing.LogfireConfiguration | None:
-        kwargs = super().fastapi_telemetry_params(meta)
+        kwargs = super().fastapi_telemetry_params(meta, exception_callback)
         assert kwargs
         kwargs["local"] = True
         return kwargs
@@ -230,46 +197,9 @@ def _check_content(body: bytes) -> None:
     assert attrs["exception.message"].string_value == "Test message"
 
 
-@contextlib.contextmanager
-def _daemon_server(app: fastapi.FastAPI, port: int) -> Generator[None]:
-    server = uvicorn.Server(uvicorn.Config(app, port=port))
-    thread = threading.Thread(
-        target=asyncio.run,
-        args=(server.serve(),),
-        daemon=True,
-    )
-    thread.start()
-    try:
-        for _ in range(600):
-            if server.started:
-                break
-            time.sleep(.1)
-        else:
-            pytest.exit("Server startup timeout", returncode=1)
-        yield
-    finally:
-        server.should_exit = True
-        thread.join(timeout=60)
-        if thread.is_alive():
-            pytest.exit("Server shutdown timeout", returncode=1)
-
-
-def _has_destinations(self: forwarding.OTLPForwardingManager) -> bool:
-    del self
-    return True
-
-
 def _raise_runtime_error() -> NoReturn:
     message = "Test message"
     raise RuntimeError(message)
-
-
-def _submit(
-    self: forwarding.OTLPForwardingManager,
-    request: forwarding.ForwardingRequest,
-) -> forwarding.ForwardingAdmissionResult:
-    del self, request
-    return forwarding.ForwardingAdmissionResult("success", message=None)
 
 
 _logger = logging.getLogger("_gandharva")

@@ -18,12 +18,15 @@ If you want to run Gandharva as RESTful API, please use an ASGI server,
 e.g. `uvicorn --factory module_name:AppName`
 """
 
-__all__ = ["run"]
+__all__ = ["gui_error_handler", "run"]
 
+import contextlib
 import importlib
 import logging
 import sys
-from typing import Annotated, Any, Literal, override
+import types
+from collections.abc import Callable, ItemsView
+from typing import Annotated, Any, Literal, cast, override
 
 import panel as pn
 import pydantic
@@ -31,9 +34,22 @@ import pydantic_settings
 
 import gandharva as gd
 
+from . import _convert
+
 _WEBSOCKET_ORIGIN_REFERENCE = (
     "https://docs.bokeh.org/en/latest/docs/reference/server/util.html#bokeh.server.util.create_hosts_allowlist"
 )
+
+
+def gui_error_handler(
+    wrapped: Callable[[BaseException], object] | None = None,
+) -> Callable[[BaseException], None]:
+    def wrapper(exc: BaseException) -> None:
+        with outer, inner:
+            raise exc
+    outer = _ExternalErrorHandler(wrapped)
+    inner = _GandharvaErrorHandler()
+    return wrapper
 
 
 def run(app: type["gd.Gandharva"]) -> None:
@@ -86,6 +102,62 @@ def run(app: type["gd.Gandharva"]) -> None:
     )
 
 
+class _BaseErrorHandler(contextlib.AbstractContextManager[None, bool]):
+    @override
+    def __enter__(self) -> None:
+        pass
+
+
+class _ExternalErrorHandler(_BaseErrorHandler):
+    def __init__(
+        self,
+        wrapped: Callable[[BaseException], object] | None,
+    ) -> None:
+        self._wrapped = wrapped or pn.config.exception_handler
+
+    @override
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: types.TracebackType | None,
+        /,
+    ) -> bool:
+        if exc_value is not None and callable(wrapped := self._wrapped):
+            wrapped(exc_value)
+            return True
+        return False
+
+
+class _GandharvaErrorHandler(_BaseErrorHandler):
+    @override
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: types.TracebackType | None,
+        /,
+    ) -> bool:
+        if isinstance(exc_value, Exception):
+            # ruff: disable[private-member-access]
+            for views in pn.state._views.values():  # pyright: ignore[reportPrivateUsage]
+                match views[0]:
+                    case pn.ui.Page(
+                        main=[pn.param.ParamFunction() as bind],
+                    ) if closure := cast(
+                        "types.FunctionType",
+                        bind.object.__bound_function__,
+                    ).__closure__:
+                        for cell in closure:
+                            if _reset_contextbar(cell):
+                                bind._update_inner(_convert.gui_error_handler(exc_value))  # pyright: ignore[reportPrivateUsage]
+                                return True
+                    case _:
+                        pass
+            # ruff: enable[private-member-access]
+        return False
+
+
 class _GUI(pydantic_settings.BaseSettings):
     port: Annotated[
         pydantic.NonNegativeInt,
@@ -126,7 +198,7 @@ class _GUI(pydantic_settings.BaseSettings):
     ] = False
 
     def serve(self, panels: dict[str, Any]) -> None:
-        pn.extension(notifications=True)
+        pn.extension(exception_handler=gui_error_handler(), notifications=True)
         pn.serve(  # pyright: ignore[reportUnknownMemberType]
             panels,
             self.port,
@@ -163,3 +235,17 @@ class _Runner(pydantic_settings.BaseSettings):
         file_secret_settings: pydantic_settings.PydanticBaseSettingsSource,
     ) -> tuple[pydantic_settings.PydanticBaseSettingsSource, ...]:
         return ()
+
+
+def _reset_contextbar(cell: types.CellType) -> bool:
+    match cell.cell_contents:
+        case (
+            type() as app,
+            ItemsView(),
+            pn.rx() as contextbar,
+            pn.rx() as contextbar_open,
+        ) if issubclass(app, pydantic.BaseModel):
+            _convert.reset_contextbar(contextbar, contextbar_open)
+            return True
+        case _:
+            return False

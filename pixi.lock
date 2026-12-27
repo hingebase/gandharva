@@ -376,7 +376,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -440,12 +442,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -520,8 +522,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[cdd9c260] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f899c4ff] @ .
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/aiohttp-3.14.5-py312he7c6268_1.conda
@@ -848,7 +850,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -911,12 +915,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -990,8 +994,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[3a9f1566] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[341c3bbe] @ .
       osx-64-macos-10-15:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -1107,10 +1111,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
@@ -1378,7 +1382,7 @@ environments:
       - conda: https://prefix.dev/github-releases/osx-64/tombi-1.12.3-h0dc7051_0.conda
       - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
       - conda: https://prefix.dev/hingebase/gandharva/osx-64/pydantic-core-2.50.5-py312hc1f4cfc_0.conda
-      - conda_source: gandharva[a384b924] @ .
+      - conda_source: gandharva[dde00cb9] @ .
       osx-arm64-macos-11-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -1432,7 +1436,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -1495,12 +1501,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -1804,9 +1810,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-hd9a3630_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/uv-0.14.0-h60d57d3_0.conda
-      - conda_source: gandharva[90aa1690] @ .
+      - conda_source: gandharva[908c3e8c] @ .
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -1859,7 +1865,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -1922,12 +1930,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -2204,8 +2212,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-1.3.2-h6590445_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[87da55d2] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f0dfbbe0] @ .
   py313:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2525,7 +2533,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -2585,12 +2595,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -2657,8 +2667,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[cdd9c260] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f899c4ff] @ .
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/aiohttp-3.14.5-py313hd50f550_1.conda
@@ -2963,7 +2973,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -3022,12 +3034,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -3093,8 +3105,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[3a9f1566] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[341c3bbe] @ .
       osx-64-macos-10-15:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -3210,10 +3222,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
@@ -3479,7 +3491,7 @@ environments:
       - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
       - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
       - conda: https://prefix.dev/hingebase/gandharva/osx-64/pydantic-core-2.50.5-py313h9a77bbd_0.conda
-      - conda_source: gandharva[a384b924] @ .
+      - conda_source: gandharva[dde00cb9] @ .
       osx-arm64-macos-11-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -3528,7 +3540,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -3587,12 +3601,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -3874,9 +3888,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-hd9a3630_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/uv-0.14.0-h60d57d3_0.conda
-      - conda_source: gandharva[90aa1690] @ .
+      - conda_source: gandharva[908c3e8c] @ .
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -3929,7 +3943,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -3992,12 +4008,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -4272,8 +4288,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-1.3.2-h6590445_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[87da55d2] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f0dfbbe0] @ .
   py314:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -4593,7 +4609,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -4653,12 +4671,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -4725,8 +4743,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[cdd9c260] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f899c4ff] @ .
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/aiohttp-3.14.5-py314ha6eade7_1.conda
@@ -5031,7 +5049,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -5090,12 +5110,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -5161,8 +5181,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.5.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[3a9f1566] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[341c3bbe] @ .
       osx-64-macos-11-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -5209,7 +5229,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -5266,12 +5288,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathvalidate-3.3.1-pyhd8ed1ab_0.conda
@@ -5540,10 +5562,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-1.3.2-ha1762fc_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
       - conda: https://files.pythonhosted.org/packages/1a/c5/1a37e25089c93ff701d226a9682e2270c83dd02c2547abd4078051114776/markitdown-0.1.0a1-py3-none-any.whl
       - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
-      - conda_source: gandharva[2a5a77ae] @ .
+      - conda_source: gandharva[e7c7b9b8] @ .
       osx-arm64-macos-11-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -5592,7 +5614,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -5651,12 +5675,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pint-0.26.2-pyhc364b38_0.conda
@@ -5938,9 +5962,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-hd9a3630_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
       - conda: https://prefix.dev/github-releases/osx-arm64/uv-0.14.0-h60d57d3_0.conda
-      - conda_source: gandharva[90aa1690] @ .
+      - conda_source: gandharva[908c3e8c] @ .
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -5993,7 +6017,9 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/googleapis-common-protos-1.76.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffecli-2.5.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/griffelib-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h11-0.16.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/h2-4.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/holoviews-1.23.2-pyhd8ed1ab_0.conda
@@ -6056,12 +6082,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-0.37.1-h6571345_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-base-0.37.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pandera-xarray-0.37.1-hc3cb53b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/partd-1.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pathlib-abc-0.5.2-pyh9692d8f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pdfminer.six-20260107-pyhd8ed1ab_1.conda
@@ -6336,8 +6362,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-1.3.2-h6590445_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-      - conda_source: gandharva[87da55d2] @ .
+      - conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.3.0-py_0.conda
+      - conda_source: gandharva[f0dfbbe0] @ .
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -18685,16 +18711,6 @@ packages:
   run_exports: {}
   size: 149823
   timestamp: 1792736802671
-- conda: https://conda.anaconda.org/conda-forge/noarch/griffe-1.15.0-pyhd8ed1ab_0.conda
-  sha256: 7a42213d6a6dae486c56a835a107fc8704eabf686a2b95adde009e06848426cd
-  md5: 0bc57a76679376b93a489824aa08c294
-  depends:
-  - colorama >=0.4
-  - python >=3.10
-  license: ISC
-  run_exports: {}
-  size: 114576
-  timestamp: 1762806629967
 - conda: https://conda.anaconda.org/conda-forge/noarch/griffe-2.5.0-pyh5ded981_0.conda
   sha256: 33844ae8c97f5813ae2fd085c405762825e0aa30c5d110012e17588c3bb2bdf8
   md5: 37a2a56c7e276487c840fb91258a2fc1
@@ -19746,21 +19762,21 @@ packages:
   run_exports: {}
   size: 4845
   timestamp: 1797866531046
-- conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.11.2-pyhd8ed1ab_0.conda
-  sha256: 869a6d0c522ac4ac04c195d096876e180bad402a5d33019b6c3023675684cb03
-  md5: 89a59a706932bfc3b93a78174fcdf346
+- conda: https://conda.anaconda.org/conda-forge/noarch/panel-1.12.0-pyhd8ed1ab_1.conda
+  sha256: 9c7c7aa9ad9ab37ead51a6d8b2c190e0907416a980617d72cc03486c06e43736
+  md5: 64d739d84c64c541262becc73e06edc0
   depends:
-  - panel-core 1.11.2 pyha770c72_0
-  - panel-material-ui >=0.16.6,<0.18
+  - panel-core 1.12.0 pyha770c72_0
+  - panel-material-ui >=0.16.6,<0.19
   - python >=3.12
   license: BSD-3-Clause
   license_family: BSD
   run_exports: {}
-  size: 7713
-  timestamp: 1796128674554
-- conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.11.2-pyha770c72_0.conda
-  sha256: 7b1c17cbe33501a4dcadbd6c5144198afef253ee537280ce7dc857ea5dd0eb64
-  md5: 76f35d20ac24b55461940e36578d5109
+  size: 7761
+  timestamp: 1797913770950
+- conda: https://conda.anaconda.org/conda-forge/noarch/panel-core-1.12.0-pyha770c72_0.conda
+  sha256: d015ddac936601fe83b594fba882e908092a54c1a811f5da4655117126e3017a
+  md5: 42848745e37fd4b5431f28634a0c1a97
   depends:
   - bokeh >=3.10.0,<3.11.0
   - linkify-it-py
@@ -19781,8 +19797,8 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   run_exports: {}
-  size: 16105493
-  timestamp: 1796128645608
+  size: 21517496
+  timestamp: 1797881896382
 - conda: https://conda.anaconda.org/conda-forge/noarch/panel-graphic-walker-0.6.5-pyhd8ed1ab_0.conda
   sha256: 44c3c06ee0d32643bae1ac9f0a772df0c71593c649b44bdab5f314be6ffaccdc
   md5: da9d75651235aeaa6a618468f679e309
@@ -19795,9 +19811,9 @@ packages:
   run_exports: {}
   size: 1002481
   timestamp: 1764775226977
-- conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.17.0-pyhd8ed1ab_0.conda
-  sha256: c5a968b06fa8f4230b869af9e2b69e0008635286e143849aae12d27266fbb1c7
-  md5: 11a689d710fe85a7f0d9797e57623f83
+- conda: https://conda.anaconda.org/conda-forge/noarch/panel-material-ui-0.18.0-pyhd8ed1ab_0.conda
+  sha256: eca7157f84ebdad2b95cf3fa2f17cb5bf2299542d0bc6d9407e53ee892f3c1d0
+  md5: 698f2f15223219c1fee899877ea6ebbb
   depends:
   - bokeh >=3.10.0
   - packaging
@@ -19806,8 +19822,8 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   run_exports: {}
-  size: 1665285
-  timestamp: 1795618691200
+  size: 1771821
+  timestamp: 1797932847750
 - conda: https://conda.anaconda.org/conda-forge/noarch/panel-splitjs-0.4.0-pyhd8ed1ab_0.conda
   sha256: 151262249fbac2cd7741649c430f7df0d0492311a06bde7c896b52c3498e1c54
   md5: 0c4a5746ce62c90aabfead1594195847
@@ -19821,16 +19837,6 @@ packages:
   run_exports: {}
   size: 26126
   timestamp: 1779128599579
-- conda: https://conda.anaconda.org/conda-forge/noarch/param-2.4.2-pyhc455866_0.conda
-  sha256: 080b43ac75e32ae876830e59a5fe2b6cc3fbd18c4ce1df6cedfb82cd1a30d6be
-  md5: b7a075425adcc95fd5429984a4a5790f
-  depends:
-  - python >=3.10
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 200443
-  timestamp: 1788509766061
 - conda: https://conda.anaconda.org/conda-forge/noarch/param-2.6.0-pyhc455866_0.conda
   sha256: bd209737c223d20f24dae37f00f497efbd23b6bdfe6bca9201dca35241b7cb97
   md5: 1a5d9cab365c4f6f313de97aa5005fb9
@@ -37893,53 +37899,6 @@ packages:
   license: BSD
   size: 729095
   timestamp: 1785351307249
-- conda: https://conda.anaconda.org/pyviz/noarch/lumen-1.4.1-py_0.conda
-  sha256: b5ddf07ed7966ad146dd462f5dc18c9b4e9bc6b85a4200c76a01a8843136032d
-  md5: 9715da614700655a2ae1de7ee2ea688e
-  depends:
-  - bokeh >=3.9.0
-  - chardet
-  - duckdb >=1.2.0
-  - griffe <2
-  - holoviews >=1.17.0
-  - httpx
-  - hvplot
-  - instructor >=1.14.3
-  - intake <2
-  - jinja2 >3.0
-  - jsonschema
-  - lxml
-  - markdown-it-py
-  - markitdown
-  - narwhals >=2
-  - nbformat
-  - numpy
-  - openai
-  - packaging
-  - pandas
-  - panel >=1.9.0
-  - panel-graphic-walker >=0.6.4
-  - panel-material-ui >=0.14.0
-  - panel-splitjs >=0.4.0
-  - param >=2.2.1,<2.5.0
-  - pillow >=13.0.0
-  - platformdirs
-  - pyarrow
-  - pydantic >=2.8.0
-  - pydantic-extra-types
-  - python >=3.11
-  - pyyaml
-  - requests
-  - semchunk
-  - sqlglot >=26.26.0
-  - tabulate
-  - tiktoken
-  - tornado
-  - tqdm
-  - vl-convert-python
-  license: BSD
-  size: 924804
-  timestamp: 1796113331302
 - conda: https://files.pythonhosted.org/packages/1a/c5/1a37e25089c93ff701d226a9682e2270c83dd02c2547abd4078051114776/markitdown-0.1.0a1-py3-none-any.whl
   name: markitdown
   version: 0.1.0a1
@@ -38052,7 +38011,7 @@ packages:
   run_exports: {}
   size: 1802863
   timestamp: 1795334439435
-- conda_source: gandharva[2a5a77ae] @ .
+- conda_source: gandharva[341c3bbe] @ .
   variants:
     target_platform: noarch
   depends:
@@ -38071,72 +38030,9 @@ packages:
   - opentelemetry-instrumentation-fastapi >=0.42b0
   - packaging >=26.0.0
   - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
   - panel-material-ui >=0.17.0,<2.0.0
-  - platformdirs >=4.6.0,<5.0.0
-  - pydantic >=2.14.0,<4.0.0
-  - pydantic-settings >=2.16.0,<4.0.0
-  - python *
-  - python >=3.12,<3.15
-  - python-gil >=3.12.0
-  - rich >=14.2.0
-  - rich-argparse >=1.7.2,<2.0.0
-  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
-  - textual-image >=0.14.3,<2.0.0
-  - typing-extensions >=4.15.0,<5.0.0
-  - universal-pathlib >=0.3.10,<2.0.0
-  - zarr >=3.0.8,<4.0.0
-  constrains:
-  - azure-identity >=1.25.2
-  - pdfminer.six ==20260107 pyhd8ed1ab_1
-  - pdfplumber ==0.11.10 pyhcf101f3_1
-  - pycairo <=1.26.1[when="__unix"]
-  - pygobject <=3.48.2[when="__unix"]
-  extra_depends:
-    typing:
-    - metpy >=1.7.0,<2.0.0
-    - pandas-stubs >=1.4.2,<4.0.0
-  license: Apache-2.0
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.11.0-h3332baf_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.7.0-h6b3a05b_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/liblzma-5.8.5-ha1762fc_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libmpdec-4.0.0-ha1e9b39_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libpython-3.14.11-h459496c_100_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.55.0-h1c5d342_100.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.2-ha1762fc_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.6-hcc0dc9a_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/python-3.14.11-h05a6434_100_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h79c474b_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-  - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
-- conda_source: gandharva[3a9f1566] @ .
-  variants:
-    target_platform: noarch
-  depends:
-  - beautifulsoup4 >=4.15.0,<5.0.0
-  - distributed >=2026.1.1
-  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
-  - ffmpeg >=7.1.0
-  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
-  - kiss-headers >=2.4.0,<3.0.0
-  - logfire >=5.2.0,<7.0.0
-  - lumen >=1.2.0,<2.0.0
-  - lxml >=6.0.1,<7.0.0
-  - matplotlib-base >=3.10.8,<4.0.0
-  - netcdf4 >=1.7.3,<2.0.0
-  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
-  - opentelemetry-instrumentation-fastapi >=0.42b0
-  - packaging >=26.0.0
-  - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
-  - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
   - platformdirs >=4.6.0,<5.0.0
   - pydantic >=2.14.0,<4.0.0
   - pydantic-settings >=2.16.0,<4.0.0
@@ -38186,7 +38082,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-- conda_source: gandharva[87da55d2] @ .
+- conda_source: gandharva[908c3e8c] @ .
   variants:
     target_platform: noarch
   depends:
@@ -38205,8 +38101,204 @@ packages:
   - opentelemetry-instrumentation-fastapi >=0.42b0
   - packaging >=26.0.0
   - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
   - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
+  - platformdirs >=4.6.0,<5.0.0
+  - pydantic >=2.14.0,<4.0.0
+  - pydantic-settings >=2.16.0,<4.0.0
+  - python *
+  - python >=3.12,<3.15
+  - python-gil >=3.12.0
+  - rich >=14.2.0
+  - rich-argparse >=1.7.2,<2.0.0
+  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
+  - textual-image >=0.14.3,<2.0.0
+  - typing-extensions >=4.15.0,<5.0.0
+  - universal-pathlib >=0.3.10,<2.0.0
+  - zarr >=3.0.8,<4.0.0
+  constrains:
+  - azure-identity >=1.25.2
+  - pdfminer.six ==20260107 pyhd8ed1ab_1
+  - pdfplumber ==0.11.10 pyhcf101f3_1
+  - pycairo <=1.26.1[when="__unix"]
+  - pygobject <=3.48.2[when="__unix"]
+  extra_depends:
+    typing:
+    - metpy >=1.7.0,<2.0.0
+    - pandas-stubs >=1.4.2,<4.0.0
+  license: Apache-2.0
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.5-hd9a3630_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libmpdec-4.0.0-h84a0fba_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libpython-3.14.11-h0af5753_100_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.55.0-hcf5279c_100.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.11-h44ed58d_100_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-hf868849_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
+- conda_source: gandharva[dde00cb9] @ .
+  variants:
+    target_platform: noarch
+  depends:
+  - beautifulsoup4 >=4.15.0,<5.0.0
+  - distributed >=2026.1.1
+  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
+  - ffmpeg >=7.1.0
+  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
+  - kiss-headers >=2.4.0,<3.0.0
+  - logfire >=5.2.0,<7.0.0
+  - lumen >=1.2.0,<2.0.0
+  - lxml >=6.0.1,<7.0.0
+  - matplotlib-base >=3.10.8,<4.0.0
+  - netcdf4 >=1.7.3,<2.0.0
+  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
+  - opentelemetry-instrumentation-fastapi >=0.42b0
+  - packaging >=26.0.0
+  - pandera-xarray >=0.37.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
+  - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
+  - platformdirs >=4.6.0,<5.0.0
+  - pydantic >=2.14.0,<4.0.0
+  - pydantic-settings >=2.16.0,<4.0.0
+  - python *
+  - python >=3.12,<3.15
+  - python-gil >=3.12.0
+  - rich >=14.2.0
+  - rich-argparse >=1.7.2,<2.0.0
+  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
+  - textual-image >=0.14.3,<2.0.0
+  - typing-extensions >=4.15.0,<5.0.0
+  - universal-pathlib >=0.3.10,<2.0.0
+  - zarr >=3.0.8,<4.0.0
+  constrains:
+  - azure-identity >=1.25.2
+  - pdfminer.six ==20260107 pyhd8ed1ab_1
+  - pdfplumber ==0.11.10 pyhcf101f3_1
+  - pycairo <=1.26.1[when="__unix"]
+  - pygobject <=3.48.2[when="__unix"]
+  extra_depends:
+    typing:
+    - metpy >=1.7.0,<2.0.0
+    - pandas-stubs >=1.4.2,<4.0.0
+  license: Apache-2.0
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h500dc9f_9.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.7.4-h991f03e_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.5.2-hd1f9c09_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/liblzma-5.8.2-h11316ed_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libmpdec-4.0.0-hf3981d6_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.51.2-hb99441e_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.1-hd23fc13_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.5-h0622a9a_3.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.1-hb6871ef_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/python-3.14.3-h4f44bb5_101_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h68b038d_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-h7142dee_3.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-h3eecb57_6.conda
+  - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
+- conda_source: gandharva[e7c7b9b8] @ .
+  variants:
+    target_platform: noarch
+  depends:
+  - beautifulsoup4 >=4.15.0,<5.0.0
+  - distributed >=2026.1.1
+  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
+  - ffmpeg >=7.1.0
+  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
+  - kiss-headers >=2.4.0,<3.0.0
+  - logfire >=5.2.0,<7.0.0
+  - lumen >=1.2.0,<2.0.0
+  - lxml >=6.0.1,<7.0.0
+  - matplotlib-base >=3.10.8,<4.0.0
+  - netcdf4 >=1.7.3,<2.0.0
+  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
+  - opentelemetry-instrumentation-fastapi >=0.42b0
+  - packaging >=26.0.0
+  - pandera-xarray >=0.37.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
+  - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
+  - platformdirs >=4.6.0,<5.0.0
+  - pydantic >=2.14.0,<4.0.0
+  - pydantic-settings >=2.16.0,<4.0.0
+  - python *
+  - python >=3.12,<3.15
+  - python-gil >=3.12.0
+  - rich >=14.2.0
+  - rich-argparse >=1.7.2,<2.0.0
+  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
+  - textual-image >=0.14.3,<2.0.0
+  - typing-extensions >=4.15.0,<5.0.0
+  - universal-pathlib >=0.3.10,<2.0.0
+  - zarr >=3.0.8,<4.0.0
+  constrains:
+  - azure-identity >=1.25.2
+  - pdfminer.six ==20260107 pyhd8ed1ab_1
+  - pdfplumber ==0.11.10 pyhcf101f3_1
+  - pycairo <=1.26.1[when="__unix"]
+  - pygobject <=3.48.2[when="__unix"]
+  extra_depends:
+    typing:
+    - metpy >=1.7.0,<2.0.0
+    - pandas-stubs >=1.4.2,<4.0.0
+  license: Apache-2.0
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.11.0-h3332baf_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.7.0-h6b3a05b_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/liblzma-5.8.5-ha1762fc_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libmpdec-4.0.0-ha1e9b39_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libpython-3.14.11-h459496c_100_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.55.0-h1c5d342_100.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.2-ha1762fc_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.6-hcc0dc9a_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/python-3.14.11-h05a6434_100_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h79c474b_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
+  - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
+- conda_source: gandharva[f0dfbbe0] @ .
+  variants:
+    target_platform: noarch
+  depends:
+  - beautifulsoup4 >=4.15.0,<5.0.0
+  - distributed >=2026.1.1
+  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
+  - ffmpeg >=7.1.0
+  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
+  - kiss-headers >=2.4.0,<3.0.0
+  - logfire >=5.2.0,<7.0.0
+  - lumen >=1.2.0,<2.0.0
+  - lxml >=6.0.1,<7.0.0
+  - matplotlib-base >=3.10.8,<4.0.0
+  - netcdf4 >=1.7.3,<2.0.0
+  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
+  - opentelemetry-instrumentation-fastapi >=0.42b0
+  - packaging >=26.0.0
+  - pandera-xarray >=0.37.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
+  - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
   - platformdirs >=4.6.0,<5.0.0
   - pydantic >=2.14.0,<4.0.0
   - pydantic-settings >=2.16.0,<4.0.0
@@ -38252,7 +38344,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-- conda_source: gandharva[90aa1690] @ .
+- conda_source: gandharva[f899c4ff] @ .
   variants:
     target_platform: noarch
   depends:
@@ -38271,136 +38363,9 @@ packages:
   - opentelemetry-instrumentation-fastapi >=0.42b0
   - packaging >=26.0.0
   - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
+  - panel >=1.12.0,<2.0.0
   - panel-material-ui >=0.17.0,<2.0.0
-  - platformdirs >=4.6.0,<5.0.0
-  - pydantic >=2.14.0,<4.0.0
-  - pydantic-settings >=2.16.0,<4.0.0
-  - python *
-  - python >=3.12,<3.15
-  - python-gil >=3.12.0
-  - rich >=14.2.0
-  - rich-argparse >=1.7.2,<2.0.0
-  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
-  - textual-image >=0.14.3,<2.0.0
-  - typing-extensions >=4.15.0,<5.0.0
-  - universal-pathlib >=0.3.10,<2.0.0
-  - zarr >=3.0.8,<4.0.0
-  constrains:
-  - azure-identity >=1.25.2
-  - pdfminer.six ==20260107 pyhd8ed1ab_1
-  - pdfplumber ==0.11.10 pyhcf101f3_1
-  - pycairo <=1.26.1[when="__unix"]
-  - pygobject <=3.48.2[when="__unix"]
-  extra_depends:
-    typing:
-    - metpy >=1.7.0,<2.0.0
-    - pandas-stubs >=1.4.2,<4.0.0
-  license: Apache-2.0
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.5-hd9a3630_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libmpdec-4.0.0-h84a0fba_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libpython-3.14.11-h0af5753_100_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.55.0-hcf5279c_100.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.11-h44ed58d_100_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-hf868849_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-- conda_source: gandharva[a384b924] @ .
-  variants:
-    target_platform: noarch
-  depends:
-  - beautifulsoup4 >=4.15.0,<5.0.0
-  - distributed >=2026.1.1
-  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
-  - ffmpeg >=7.1.0
-  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
-  - kiss-headers >=2.4.0,<3.0.0
-  - logfire >=5.2.0,<7.0.0
-  - lumen >=1.2.0,<2.0.0
-  - lxml >=6.0.1,<7.0.0
-  - matplotlib-base >=3.10.8,<4.0.0
-  - netcdf4 >=1.7.3,<2.0.0
-  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
-  - opentelemetry-instrumentation-fastapi >=0.42b0
-  - packaging >=26.0.0
-  - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
-  - panel-material-ui >=0.17.0,<2.0.0
-  - platformdirs >=4.6.0,<5.0.0
-  - pydantic >=2.14.0,<4.0.0
-  - pydantic-settings >=2.16.0,<4.0.0
-  - python *
-  - python >=3.12,<3.15
-  - python-gil >=3.12.0
-  - rich >=14.2.0
-  - rich-argparse >=1.7.2,<2.0.0
-  - sdl2 <=2.30.10[when="__osx[version=\"10.15.*\"]"]
-  - textual-image >=0.14.3,<2.0.0
-  - typing-extensions >=4.15.0,<5.0.0
-  - universal-pathlib >=0.3.10,<2.0.0
-  - zarr >=3.0.8,<4.0.0
-  constrains:
-  - azure-identity >=1.25.2
-  - pdfminer.six ==20260107 pyhd8ed1ab_1
-  - pdfplumber ==0.11.10 pyhcf101f3_1
-  - pycairo <=1.26.1[when="__unix"]
-  - pygobject <=3.48.2[when="__unix"]
-  extra_depends:
-    typing:
-    - metpy >=1.7.0,<2.0.0
-    - pandas-stubs >=1.4.2,<4.0.0
-  license: Apache-2.0
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h500dc9f_9.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libexpat-2.7.4-h991f03e_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libffi-3.5.2-hd1f9c09_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/liblzma-5.8.2-h11316ed_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libmpdec-4.0.0-hf3981d6_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.51.2-hb99441e_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.1-hd23fc13_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.5-h0622a9a_3.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.1-hb6871ef_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/python-3.14.3-h4f44bb5_101_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h68b038d_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-h7142dee_3.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-h3eecb57_6.conda
-  - conda: https://prefix.dev/github-releases/osx-64/uv-0.14.0-h0dc7051_0.conda
-- conda_source: gandharva[cdd9c260] @ .
-  variants:
-    target_platform: noarch
-  depends:
-  - beautifulsoup4 >=4.15.0,<5.0.0
-  - distributed >=2026.1.1
-  - fastapi-core >=0.119.1,!=0.142.0,!=0.142.1,!=0.142.2,!=0.142.3,!=0.142.4,<=0.165.2
-  - ffmpeg >=7.1.0
-  - hypothesis-jsonschema >=0.23.1,!=0.23.2,<2.0.0
-  - kiss-headers >=2.4.0,<3.0.0
-  - logfire >=5.2.0,<7.0.0
-  - lumen >=1.2.0,<2.0.0
-  - lxml >=6.0.1,<7.0.0
-  - matplotlib-base >=3.10.8,<4.0.0
-  - netcdf4 >=1.7.3,<2.0.0
-  - numcodecs <=0.16.5[when="__osx[version=\"10.15.*\"]"]
-  - opentelemetry-instrumentation-fastapi >=0.42b0
-  - packaging >=26.0.0
-  - pandera-xarray >=0.37.1,<2.0.0
-  - panel >=1.11.1,<2.0.0
-  - panel-material-ui >=0.17.0,<2.0.0
+  - param >=2.5.0,<3.0.0
   - platformdirs >=4.6.0,<5.0.0
   - pydantic >=2.14.0,<4.0.0
   - pydantic-settings >=2.16.0,<4.0.0

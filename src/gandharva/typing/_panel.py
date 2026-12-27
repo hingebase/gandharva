@@ -21,15 +21,21 @@ __all__ = [
     "PageParameters",
 ]
 
+import importlib
+import logging
 import pathlib
+import sys
 from collections.abc import Callable, Hashable
-from typing import TYPE_CHECKING, Any, Generic, Literal, Never
+from typing import TYPE_CHECKING, Any, Generic, Literal, Never, cast
 
+import dask.config
 import jinja2
-import panel as pn
 from typing_extensions import TypedDict, TypeVar
 
 if TYPE_CHECKING:
+    from logging.config import _DictConfigArgs  # pyright: ignore[reportPrivateUsage]
+
+    import panel as pn
     from bokeh.models.ui.tooltips import Tooltip
     from markdown.extensions import Extension
     from markdown_it import MarkdownIt
@@ -115,7 +121,7 @@ class PageParameters(_MaterialComponent[bool], total=False):
     contextbar_variant: Literal["persistent", "temporary", "permanent", "auto"]
     contextbar_width: int
     favicon: str | pathlib.Path
-    header: list[pn.viewable.Viewable]
+    header: "list[pn.viewable.Viewable]"
     logo: str | pathlib.Path | _Logo
     main: Never
     main_width: int | str | dict[str, int | str] | None
@@ -235,3 +241,31 @@ class MatplotlibParameters(_HTMLBasePane, total=False):
     link_url: str | None
     target: str
     tight: bool
+
+
+def _disable_logging_config_in_bokeh_and_dask_distributed() -> None:
+    # https://github.com/bokeh/bokeh/blob/3.10.2/src/bokeh/util/logconfig.py#L96-L104
+    if not logging.root.handlers and not logging.getLogger("bokeh").handlers:
+        placeholder = logging.NullHandler()
+        logging.root.addHandler(placeholder)
+        try:
+            importlib.import_module("bokeh")
+        finally:
+            logging.root.removeHandler(placeholder)
+
+    # https://github.com/dask/distributed/blob/2026.11.0/distributed/config.py#L173-L188
+    if "distributed" not in sys.modules:
+        log_config: _DictConfigArgs = {
+            "version": 1,
+            "disable_existing_loggers": False,
+        }
+        match cfg := cast("dict[str, Any]", dask.config.config):
+            case {"distributed": {**ori}}:
+                ori.pop("logging-file-config", None)
+                ori["logging"] = log_config
+                cfg["distributed"] = ori
+            case _:
+                cfg["distributed"] = {"logging": log_config}
+
+
+_disable_logging_config_in_bokeh_and_dask_distributed()

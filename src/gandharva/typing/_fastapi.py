@@ -53,6 +53,7 @@ class _APIRouter[T](TypedDict, extra_items=Any, total=False):
 
 class APIRouteParameters(TypedDict, extra_items=Any, total=False):
     path: Never
+    endpoint: Never
     response_model: Never
     status_code: int | None
     tags: list["str | Enum"] | None
@@ -62,6 +63,7 @@ class APIRouteParameters(TypedDict, extra_items=Any, total=False):
     response_description: str
     responses: Never
     deprecated: bool | None
+    methods: Never
     operation_id: str | None
     response_model_include: Never
     response_model_exclude: Never
@@ -72,9 +74,13 @@ class APIRouteParameters(TypedDict, extra_items=Any, total=False):
     include_in_schema: bool
     response_class: type[fastapi.Response]
     name: Never
+    route_class_override: Never
     callbacks: list["BaseRoute"] | None
     openapi_extra: dict[str, Any] | None
     generate_unique_id_function: Callable[["APIRoute"], str]
+    strict_content_type: bool
+    max_body_size: int | None
+    # form_limits
 
 
 class APIRouterParameters(_APIRouter[Any], total=False):
