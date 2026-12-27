@@ -94,7 +94,8 @@ class APIRoute(fastapi.routing.APIRoute):
 
 def logfire_error_handler(helper: ExceptionCallbackHelper) -> None:
     if (
-        "gandharva.version" in helper.span.attributes
+        (span_attributes := helper.span.attributes)
+        and "gandharva.version" in span_attributes
         and helper.event_attributes.get("recorded_by_logfire_fastapi")
         and isinstance(helper.exception, Exception)
     ):
