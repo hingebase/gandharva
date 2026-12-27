@@ -37,7 +37,7 @@ from typing import Annotated, Any, cast, override
 
 import fastapi.encoders
 import holoviews as hv  # pyright: ignore[reportMissingTypeStubs]
-import hypothesis
+import hypothesis.errors
 import hypothesis.strategies as st
 import hypothesis_jsonschema
 import matplotlib as mpl
