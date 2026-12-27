@@ -559,10 +559,12 @@ class _Lifespan(contextlib.AbstractAsyncContextManager[None, None]):
         /,
     ) -> None:
         handler = self.handler
+        logger = logging.getLogger("_gandharva")
         if testing.TESTING:
             testing.reset_logger(handler)
+            logger.setLevel(logging.NOTSET)
         else:
-            logging.getLogger("_gandharva").removeHandler(handler)
+            logger.removeHandler(handler)
         await anyio.to_thread.run_sync(handler.logfire_instance.shutdown)
 
 
