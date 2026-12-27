@@ -15,6 +15,7 @@
 __all__ = ["Dataset"]
 
 import contextlib
+import importlib
 import os
 from typing import TYPE_CHECKING
 
@@ -28,10 +29,8 @@ if TYPE_CHECKING:
         def interactive(self) -> hvplot.xarray.XArrayInteractive: ...
 else:
     with contextlib.suppress(ImportError):
-        import metpy  # ruff: ignore[unused-import]
-
+        importlib.import_module("metpy")
     Dataset = xr.Dataset
-
 
 os.environ.setdefault(
     "HYPOTHESIS_STORAGE_DIRECTORY",

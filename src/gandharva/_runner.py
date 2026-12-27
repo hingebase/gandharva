@@ -150,7 +150,8 @@ class _GandharvaErrorHandler(_BaseErrorHandler):
                     ).__closure__:
                         for cell in closure:
                             if _reset_contextbar(cell):
-                                bind._update_inner(_convert.gui_error_handler(exc_value))  # pyright: ignore[reportPrivateUsage]
+                                pane = _convert.gui_error_handler(exc_value)
+                                bind._update_inner(pane)  # pyright: ignore[reportPrivateUsage]
                                 return True
                     case _:
                         pass
