@@ -14,24 +14,33 @@
 
 """Test notifications."""
 
+import asyncio
 import contextlib
 import email.message
+import inspect
 import io
 import logging
 import pathlib
 import types
+import weakref
 from typing import TYPE_CHECKING, NoReturn, override
 
+import bokeh.document
 import fastapi.testclient
 import logfire.types
+import panel as pn
+import panel_material_ui as pmui
 import pydantic_settings
 import pytest
 from opentelemetry.proto.trace.v1.trace_pb2 import TracesData
+from panel.io.state import set_curdoc
 
 import gandharva as gd
 
 if TYPE_CHECKING:
     from opentelemetry.proto.common.v1.common_pb2 import AnyValue
+
+_DURATION = 60000
 
 
 class _CheckLoggingState(
@@ -92,11 +101,36 @@ def test_notifications_cli() -> None:
         assert next(f, None) is None
 
 
-@pytest.mark.xfail(raises=NotImplementedError)
 @_check_logging_state
 def test_notifications_gui() -> None:
     """Test notifications in GUI mode."""
-    raise NotImplementedError
+    page = _PlainNotifications.__panel__()
+    [submit] = page.select(pn.ui.Button)
+    document = bokeh.document.Document()
+    session_context = pn.io.document.MockSessionContext(document)
+    document._session_context = weakref.ref(session_context)  # pyright: ignore[reportPrivateUsage]  # ruff: ignore[private-member-access]
+    with set_curdoc(document), pn.config.set(notifications=True):  # pyright: ignore[reportUnknownMemberType]
+        submit.param.trigger("value")
+        [entry] = document.callbacks.session_callbacks
+        coro = entry.callback()
+        assert inspect.iscoroutine(coro)
+        asyncio.run(coro)
+        notification_area = pn.state.notifications
+        assert isinstance(notification_area, pn.ui.NotificationArea)
+    assert pn.state.notifications is None
+    [warn, error, critical] = notification_area.notifications
+    assert isinstance(warn, pmui.notifications.MuiNotification)
+    assert isinstance(error, pmui.notifications.MuiNotification)
+    assert isinstance(critical, pmui.notifications.MuiNotification)
+    assert warn.notification_type == "warning"
+    assert error.notification_type == "error"
+    assert critical.notification_type == "error"
+    assert warn.message == "Warning message"
+    assert error.message == "Error message"
+    assert critical.message == "Critical message"
+    assert warn.duration == 0
+    assert error.duration == _DURATION
+    assert critical.duration == 0
 
 
 class _PlainNotifications(gd.Gandharva):
@@ -106,7 +140,7 @@ class _PlainNotifications(gd.Gandharva):
         self.info("%s message", "Info")
         self.success("%s %s", "Success", "message")
         self.warning("Warning message", api_exc_info=Exception("ignored"))
-        self.error("%s message", "Error")
+        self.error("%s message", "Error", gui_duration=_DURATION)
         self.critical("%s %s", "Critical", "message")
 
 
