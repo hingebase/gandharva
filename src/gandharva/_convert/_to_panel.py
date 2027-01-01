@@ -20,8 +20,6 @@ import html
 import itertools
 import json
 import pathlib
-import re
-import sys
 import tempfile
 import traceback
 from typing import cast, override
@@ -37,15 +35,13 @@ import starlette.exceptions
 from holoviews.core.options import AbbreviatedException  # pyright: ignore[reportMissingTypeStubs]
 from matplotlib import animation
 from panel.pane import HTML
-from panel.ui import Alert
+from panel.ui import Alert, Traceback
 from panel.viewable import Viewable
 
 from gandharva import _utils
 from gandharva._typing import Gandharva
 
 from . import _common
-
-_ANSI_ESCAPE = re.compile(r"\033\[[0-9;]*m")  # Taken from pn.io.handlers
 
 
 def alert(obj: object, *, title: str | None = None) -> Alert:
@@ -54,60 +50,61 @@ def alert(obj: object, *, title: str | None = None) -> Alert:
         margin=5,
         severity="error",
         sizing_mode="stretch_width",
-        sx={"white-space": "pre-wrap"},
         title=title,
     )
 
 
 @functools.singledispatch
-def gui_error_handler(exc: Exception) -> Alert:
-    exc_type = type(exc)
-    exc_traceback = exc.__traceback__
+def gui_error_handler(exc: Exception) -> Alert | Traceback:
+    return Traceback(exc, expanded=True)
+
+
+@gui_error_handler.register
+def _(exc: ExceptionGroup) -> Alert:
     te = traceback.TracebackException(
-        exc_type,
+        type(exc),
         exc,
-        exc_traceback,
+        exc.__traceback__,
         compact=True,
     )
     te.exceptions = None
-    _discard_carets(te)
-    pane = alert(
-        HTML(html.escape(_ANSI_ESCAPE.sub("", "".join(te.format())))),
-        title=exc_type.__name__ if exc_traceback else None,
-    )
-    if isinstance(exc, ExceptionGroup):
-        pane += map(gui_error_handler, cast("ExceptionGroup", exc).exceptions)
+    inner = Traceback("".join(te.format()), expanded=True)
+    # ruff: disable[private-member-access]
+    pane = alert(inner, title=inner._title)  # pyright: ignore[reportPrivateUsage]
+    inner._title = ""  # pyright: ignore[reportPrivateUsage]
+    # ruff: enable[private-member-access]
+    pane += map(gui_error_handler, exc.exceptions)
     return pane
 
 
 @gui_error_handler.register
-def _(exc: starlette.exceptions.HTTPException) -> Alert:
-    content = cast("object", exc.detail)
-    if not isinstance(content, str):
-        content = json.dumps(content, ensure_ascii=False, indent=2)
-    return alert(HTML(html.escape(content)))
+def _(exc: starlette.exceptions.HTTPException) -> Traceback:
+    message = cast("object", exc.detail)
+    if not isinstance(message, str):
+        message = json.dumps(message, ensure_ascii=False, indent=2)
+    return Traceback(message=message)
 
 
 @gui_error_handler.register
-def _(exc: fastapi.exceptions.RequestValidationError) -> Alert:
-    title, content = str(exc).split(":\n", 1)
-    return alert(HTML(html.escape(content)), title=title)
+def _(exc: fastapi.exceptions.RequestValidationError) -> Traceback:
+    title, message = str(exc).split(":\n", 1)
+    return Traceback(title=title, message=message)
 
 
 @gui_error_handler.register
-def _(exc: pydantic.ValidationError) -> Alert:
-    title, content = str(exc).split("\n", 1)
-    return alert(HTML(html.escape(content)), title=title)
+def _(exc: pydantic.ValidationError) -> Traceback:
+    title, message = str(exc).split("\n", 1)
+    return Traceback(title=title, message=message)
 
 
 @gui_error_handler.register
-def _(exc: AbbreviatedException) -> Alert:
+def _(exc: AbbreviatedException) -> Alert | Traceback:
     return gui_error_handler(exc.value)
 
 
 @gui_error_handler.register
-def _(exc: _utils.AbortedError) -> Alert:
-    return alert(HTML(html.escape(str(exc))))
+def _(exc: _utils.AbortedError) -> Traceback:
+    return Traceback(message=str(exc))
 
 
 @gui_error_handler.register(_utils.ReturnThePanelWrappedInThisError)
@@ -222,29 +219,3 @@ class _RichDisplay(_common.RichDisplay[HTML, pn.pane.DataFrame, pn.ui.Table]):
         df = pd.DataFrame.from_records(data, columns=columns)
         kwargs = dict(self.app.panel_table_params(df), object=df)
         return pn.ui.Table(**kwargs)
-
-
-class _StackSummary(traceback.StackSummary):
-    if sys.version_info >= (3, 13):
-        def _should_show_carets(self, *_args: object, **_: object) -> bool:
-            del self
-            return False
-    else:
-        @override
-        def format_frame_summary(
-            self,
-            frame_summary: traceback.FrameSummary,
-        ) -> str:
-            frame_summary.colno = frame_summary.end_colno = None
-            return super().format_frame_summary(frame_summary)
-
-
-def _discard_carets(te: traceback.TracebackException) -> None:
-    te.stack.__class__ = _StackSummary
-    if cause := te.__cause__:
-        _discard_carets(cause)
-    if context := te.__context__:
-        _discard_carets(context)
-    if exceptions := te.exceptions:
-        for exc in exceptions:
-            _discard_carets(exc)

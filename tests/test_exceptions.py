@@ -89,10 +89,9 @@ def test_abbreviated_exception_gui() -> None:
         _run_gui(page, event)
         with pn.config.set(exception_handler=gd.gui_error_handler()):  # pyright: ignore[reportUnknownMemberType]
             pn.state.execute(callback)
-    alert = _select(page, pn.ui.Alert)
-    assert alert.severity == "error"
-    assert alert.title == "ValueError"
-    assert "color" in _select(alert, pn.pane.HTML).object
+    exc = _select(page, pn.ui.Traceback).object
+    assert isinstance(exc, ValueError)
+    assert "color" in str(exc)
 
 
 def test_abort_api_json(caplog: pytest.LogCaptureFixture) -> None:
@@ -165,10 +164,7 @@ def test_abort_gui() -> None:
     event = threading.Event()
     page = App.__panel__()
     _run_gui(page, event)
-    alert = _select(page, pn.ui.Alert)
-    assert alert.severity == "error"
-    assert not alert.title
-    assert _select(alert, pn.pane.HTML).object == "message"
+    assert _select(page, pn.ui.Traceback).message == "message"
 
 
 def test_exception_group_api_json(caplog: pytest.LogCaptureFixture) -> None:
@@ -242,40 +238,30 @@ def test_exception_group_gui() -> None:
     alert = _select(page, pn.param.ParamFunction).current_pane
     assert isinstance(alert, pn.ui.Alert)
     assert alert.severity == "error"
-    assert alert.title == "ExceptionGroup"
-    [html, child1, child2] = cast("list[Viewable]", alert.objects)
-    assert isinstance(html, pn.pane.HTML)
-    assert "Traceback (most recent call last):" in html.object
-    assert "ExceptionGroup: eg2 (2 sub-exceptions)" in html.object
+    assert alert.title == "ExceptionGroup: eg2 (2 sub-exceptions)"
+    [parent, child1, child2] = cast("list[Viewable]", alert.objects)
+    assert isinstance(parent, pn.ui.Traceback)
 
     assert isinstance(child1, pn.ui.Alert)
     assert child1.severity == "error"
-    assert child1.title == "ExceptionGroup"
-    [html, child3, child4] = cast("list[Viewable]", child1.objects)
-    assert isinstance(html, pn.pane.HTML)
-    assert "Traceback (most recent call last):" in html.object
-    assert "ExceptionGroup: eg1 (2 sub-exceptions)" in html.object
+    assert child1.title == "ExceptionGroup: eg1 (2 sub-exceptions)"
+    [parent, child3, child4] = cast("list[Viewable]", child1.objects)
+    assert isinstance(parent, pn.ui.Traceback)
 
-    assert isinstance(child2, pn.ui.Alert)
-    assert child2.severity == "error"
-    assert child2.title == "ValueError"
-    html = _select(child2, pn.pane.HTML)
-    assert "Traceback (most recent call last):" in html.object
-    assert "ValueError: 24" in html.object
+    assert isinstance(child2, pn.ui.Traceback)
+    exc = child2.object
+    assert isinstance(exc, ValueError)
+    assert str(exc) == "24"
 
-    assert isinstance(child3, pn.ui.Alert)
-    assert child3.severity == "error"
-    assert child3.title == "ZeroDivisionError"
-    html = _select(child3, pn.pane.HTML)
-    assert "Traceback (most recent call last):" in html.object
-    assert "ZeroDivisionError: division by zero" in html.object
+    assert isinstance(child3, pn.ui.Traceback)
+    exc = child3.object
+    assert isinstance(exc, ZeroDivisionError)
+    assert str(exc) == "division by zero"
 
-    assert isinstance(child4, pn.ui.Alert)
-    assert child4.severity == "error"
-    assert child4.title == "ValueError"
-    html = _select(child4, pn.pane.HTML)
-    assert "Traceback (most recent call last):" in html.object
-    assert "ValueError: 42" in html.object
+    assert isinstance(child4, pn.ui.Traceback)
+    exc = child4.object
+    assert isinstance(exc, ValueError)
+    assert str(exc) == "42"
 
 
 def test_validation_error_api_json(caplog: pytest.LogCaptureFixture) -> None:
@@ -350,15 +336,15 @@ def test_validation_error_gui() -> None:
 
     submit.param.watch(callback, "disabled", onlychanged=False)  # pyright: ignore[reportUnknownMemberType]
     submit.param.trigger("value")
-    param.parameterized.async_executor(run_until_complete)  # pyright: ignore[reportPrivateImportUsage, reportUnknownMemberType]
-    alert = _select(page, pn.ui.Alert)
-    assert alert.severity == "error"
-    assert alert.title == (
+    pn.state.execute(run_until_complete)
+    pane = _select(page, pn.ui.Traceback)
+    assert pane.title == (
         "2 validation errors for " + _ValidationErrorHTML.__name__
     )
-    html = _select(alert, pn.pane.HTML)
-    assert "string_too_short" in html.object
-    assert "predicate_failed" in html.object
+    message = pane.message
+    assert message
+    assert "string_too_short" in message
+    assert "predicate_failed" in message
 
 
 class _AbortHTML(gd.Gandharva):
