@@ -36,7 +36,7 @@ import pydantic
 import starlette.exceptions
 from holoviews.core.options import AbbreviatedException  # pyright: ignore[reportMissingTypeStubs]
 from matplotlib import animation
-from panel.pane import HTML, DataFrame
+from panel.pane import HTML
 from panel.ui import Alert
 from panel.viewable import Viewable
 
@@ -198,7 +198,7 @@ def _(
 
 
 @dataclasses.dataclass
-class _RichDisplay(_common.RichDisplay[HTML, DataFrame]):
+class _RichDisplay(_common.RichDisplay[HTML, pn.pane.DataFrame, pn.ui.Table]):
     app: type[Gandharva]
 
     @override
@@ -207,28 +207,21 @@ class _RichDisplay(_common.RichDisplay[HTML, DataFrame]):
         return HTML(**kwargs)
 
     @override
-    def long_table(self, data: _common.LongTable) -> DataFrame:
+    def long_table(self, data: _common.LongTable) -> pn.pane.DataFrame:
         df = pd.DataFrame(list(data), dtype=object)
-        return self._dataframe(df, header=False)
-
-    @override
-    def wide_table(self, data: _common.WideTable) -> DataFrame:
-        columns = sorted(set(itertools.chain.from_iterable(data)))
-        df = pd.DataFrame.from_records(data, columns=columns)
-        return self._dataframe(df, header=True)
-
-    def _dataframe(
-        self,
-        df: pd.DataFrame,
-        *,
-        header: bool = False,
-    ) -> DataFrame:
         kwargs = dict(
             self.app.panel_dataframe_params(),
-            header=header,
+            header=False,
             object=df,
         )
-        return DataFrame(**kwargs)
+        return pn.pane.DataFrame(**kwargs)
+
+    @override
+    def wide_table(self, data: _common.WideTable) -> pn.ui.Table:
+        columns = sorted(set(itertools.chain.from_iterable(data)))
+        df = pd.DataFrame.from_records(data, columns=columns)
+        kwargs = dict(self.app.panel_table_params(df), object=df)
+        return pn.ui.Table(**kwargs)
 
 
 class _StackSummary(traceback.StackSummary):

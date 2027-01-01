@@ -32,20 +32,20 @@ type WideTable = list[dict[str, _Atom]]
 _PlotTypes = pn.pane.HoloViews | pn.pane.Matplotlib
 
 
-class RichDisplay[TextT, TableT](abc.ABC):
+class RichDisplay[TextT, LongTableT, WideTableT](abc.ABC):
     @abc.abstractmethod
     def text(self, data: str) -> TextT:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def long_table(self, data: LongTable) -> TableT:
+    def long_table(self, data: LongTable) -> LongTableT:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def wide_table(self, data: WideTable) -> TableT:
+    def wide_table(self, data: WideTable) -> WideTableT:
         raise NotImplementedError
 
-    def element(self, data: JsonValue) -> TextT | TableT:
+    def element(self, data: JsonValue) -> TextT | LongTableT | WideTableT:
         try:
             if isinstance(data, dict):
                 return self._long_table(_flatten_dict(data))
@@ -64,7 +64,7 @@ class RichDisplay[TextT, TableT](abc.ABC):
             data = str(data)
         return self.text(data)
 
-    def _long_table(self, data: LongTable) -> TableT:
+    def _long_table(self, data: LongTable) -> LongTableT:
         try:
             values, *keys = itertools.zip_longest(*data, fillvalue="")
         except ValueError:

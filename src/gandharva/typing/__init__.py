@@ -27,6 +27,7 @@ __all__ = [
     "MarkdownParameters",
     "MatplotlibParameters",
     "PageParameters",
+    "TableParameters",
 ]
 
 from ._fastapi import (
@@ -43,5 +44,6 @@ from ._panel import (
     MarkdownParameters,
     MatplotlibParameters,
     PageParameters,
+    TableParameters,
 )
 from ._xarray import Dataset

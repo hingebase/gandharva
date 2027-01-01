@@ -19,6 +19,7 @@ __all__ = [
     "JSONSchemaParameters",
     "MarkdownParameters",
     "PageParameters",
+    "TableParameters",
 ]
 
 import importlib
@@ -241,6 +242,33 @@ class MatplotlibParameters(_HTMLBasePane, total=False):
     link_url: str | None
     target: str
     tight: bool
+
+
+class TableParameters(_MaterialComponent, _PaneBase, total=False):
+    _row_ids: Never
+    _slots: Never
+    clickable: bool
+    columns: list[dict[str, Any]]
+    density: Literal["compact", "standard", "comfortable"]
+    empty: str
+    footer: "pn.viewable.Viewable"
+    label_key: str
+    locale_text: dict[str, str]
+    max_column_width: int | None
+    page: int
+    page_size: int | None
+    row_class: str
+    row_key: str
+    search: str
+    search_placeholder: str
+    searchable: bool
+    selectable: bool
+    selection: list[Any]
+    show_index: bool
+    size: Literal["small", "medium"]
+    sort: list[Any]
+    toolbar: "pn.viewable.Viewable"
+    variant: Literal["outlined", "elevation", "flat"]
 
 
 def _disable_logging_config_in_bokeh_and_dask_distributed() -> None:

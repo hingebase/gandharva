@@ -27,6 +27,7 @@ import lumen.schema  # pyright: ignore[reportMissingTypeStubs]
 import matplotlib as mpl
 import matplotlib.figure as mfigure
 import numpy as np
+import pandas as pd
 import panel as pn
 import pydantic
 from bokeh.server.contexts import BokehSessionContext
@@ -111,6 +112,11 @@ class App(_pydantic.App):
             "sidebar_width": 500,
             "title": title[:1].upper() + title[1:],
         }
+
+    @classmethod
+    def panel_table_params(cls, df: pd.DataFrame) -> gd.typing.TableParameters:
+        del df
+        return {"density": "compact"}
 
     @classmethod
     def __panel__(cls) -> pn.ui.Page:

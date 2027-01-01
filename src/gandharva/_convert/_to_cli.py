@@ -119,7 +119,7 @@ def _(value: mfigure.Figure, app: Gandharva) -> None:
     _to_cli(sixel, app)
 
 
-class _RichDisplay(_common.RichDisplay[str, Table]):
+class _RichDisplay(_common.RichDisplay[str, Table, Table]):
     @override
     def text(self, data: str) -> str:
         return data
