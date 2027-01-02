@@ -293,13 +293,25 @@ def test_video_api() -> None:
 
 
 @pytest.mark.skipif(
-    "CI" in os.environ or os.getenv("PIXI_PROJECT_NAME") != "gandharva",
+    os.getenv("PIXI_PROJECT_NAME") != "gandharva",
     reason="This test is not portable",
 )
 @_check_fresh
-def test_video_cli() -> None:
-    """Animations/HoloMaps should be converted to videos in CLI mode."""
-    pydantic_settings.CliApp.run(_Animation.to_cli(), cli_args=[])
+def test_video_cli(capfdbinary: pytest.CaptureFixture[bytes]) -> None:
+    """Animations/HoloMaps should be converted to videos in CLI mode.
+
+    Raises:
+        subprocess.CalledProcessError: The video can't be played.
+
+    """
+    try:
+        pydantic_settings.CliApp.run(_Animation.to_cli(), cli_args=[])
+    except subprocess.CalledProcessError:
+        for line in capfdbinary.readouterr().err.splitlines():
+            if line.startswith(b"Could not initialize SDL"):
+                reason = line.decode("ascii", errors="replace")
+                pytest.skip(reason)
+        raise
     pydantic_settings.CliApp.run(_Main.to_cli(), cli_args=["holo-map"])
 
 
